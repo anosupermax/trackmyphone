@@ -76,7 +76,8 @@ class PhoneReportController extends Controller
             $this->tracking->pickLocation($data['state']);
 
             $report = $request->user()->phoneReports()->create([
-                'phone_number' => $data['phone_number'],
+                'tracking_method' => $data['tracking_method'],
+                'phone_number' => $data['phone_number'] ?? null,
                 'phone_brand' => $data['phone_brand'],
                 'phone_model' => $data['phone_model'],
                 'imei' => $data['imei'] ?? null,

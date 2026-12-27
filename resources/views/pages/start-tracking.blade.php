@@ -15,14 +15,14 @@
                 </span>
                 <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Start Tracking</h1>
                 <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300">
-                    Give us the essential details about the phone and where it was stolen. The form is short, validated and saved privately to your account. Once you complete the ₦25,000 payment, tracking begins.
+                    Give us the essential details about the phone and where it was stolen. Choose to track using either the phone number or the IMEI — whichever you prefer. The form is short, validated and saved privately to your account. Once you complete the ₦25,000 payment, tracking begins.
                 </p>
 
                 <div class="mt-8 grid gap-3 sm:grid-cols-2">
                     @php
                         $needs = [
-                            ['icon' => 'phone', 'label' => 'Phone number, brand & model'],
-                            ['icon' => 'identification', 'label' => 'IMEI number (optional)'],
+                            ['icon' => 'phone', 'label' => 'Phone brand & model'],
+                            ['icon' => 'identification', 'label' => 'Phone number or IMEI — your choice'],
                             ['icon' => 'map-pin', 'label' => 'State, city or LGA'],
                             ['icon' => 'calendar', 'label' => 'Date the phone was stolen'],
                             ['icon' => 'document-text', 'label' => 'Short description of what happened'],

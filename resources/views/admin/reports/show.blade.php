@@ -214,8 +214,12 @@
                         <dd class="text-right font-bold text-navy-900">{{ $report->phone_brand }} {{ $report->phone_model }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-4 py-3.5">
+                        <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">Tracked by</dt>
+                        <dd class="text-right text-xs font-bold text-navy-900">{{ $report->tracking_method_label }}</dd>
+                    </div>
+                    <div class="flex items-start justify-between gap-4 py-3.5">
                         <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">Phone number</dt>
-                        <dd class="text-right font-mono text-xs font-bold text-navy-900">{{ $report->phone_number }}</dd>
+                        <dd class="text-right font-mono text-xs font-bold text-navy-900">{{ $report->phone_number ?: 'Not provided' }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-4 py-3.5">
                         <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">IMEI</dt>

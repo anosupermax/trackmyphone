@@ -69,7 +69,7 @@
                                 <th class="table-th">Report ID</th>
                                 <th class="table-th">Phone brand</th>
                                 <th class="table-th">Phone model</th>
-                                <th class="table-th">Phone number</th>
+                                <th class="table-th">Identifier</th>
                                 <th class="table-th">State reported stolen</th>
                                 <th class="table-th">Date reported</th>
                                 <th class="table-th">Tracking status</th>
@@ -84,7 +84,10 @@
                                     </td>
                                     <td class="table-td font-bold text-navy-900">{{ $report->phone_brand }}</td>
                                     <td class="table-td">{{ $report->phone_model }}</td>
-                                    <td class="table-td font-mono text-xs">{{ $report->masked_phone }}</td>
+                                    <td class="table-td">
+                                        <span class="block font-mono text-xs text-navy-900">{{ $report->masked_identifier }}</span>
+                                        <span class="block text-[11px] text-slate-400">{{ $report->tracking_method_label }}</span>
+                                    </td>
                                     <td class="table-td">
                                         <span class="block font-semibold text-navy-900">{{ $report->state }}</span>
                                         <span class="block text-xs text-slate-400">{{ $report->city }}</span>

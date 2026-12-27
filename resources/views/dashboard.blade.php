@@ -136,7 +136,7 @@
                                         </td>
                                         <td class="table-td">
                                             <span class="block font-bold text-navy-900">{{ $report->phone_brand }} {{ $report->phone_model }}</span>
-                                            <span class="block text-xs text-slate-400">{{ $report->masked_phone }}</span>
+                                            <span class="block text-xs text-slate-400">{{ $report->tracking_method_label }}: {{ $report->masked_identifier }}</span>
                                         </td>
                                         <td class="table-td">
                                             <span class="block font-semibold text-navy-900">{{ $report->state }}</span>

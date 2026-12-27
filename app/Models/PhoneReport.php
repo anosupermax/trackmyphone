@@ -19,8 +19,13 @@ class PhoneReport extends Model
 
     public const TRACKING_FEE = 25000;
 
+    public const METHOD_PHONE_NUMBER = 'phone_number';
+
+    public const METHOD_IMEI = 'imei';
+
     protected $fillable = [
         'user_id',
+        'tracking_method',
         'phone_number',
         'phone_brand',
         'phone_model',
@@ -77,8 +82,33 @@ class PhoneReport extends Model
 
     public function getMaskedPhoneAttribute(): string
     {
-        $phone = preg_replace('/\s+/', '', (string) $this->phone_number) ?? '';
-        $length = strlen($phone);
+        return $this->maskIdentifier((string) $this->phone_number);
+    }
+
+    public function getMaskedImeiAttribute(): string
+    {
+        return $this->maskIdentifier((string) $this->imei);
+    }
+
+    public function getMaskedIdentifierAttribute(): string
+    {
+        return $this->tracksByImei() ? $this->masked_imei : $this->masked_phone;
+    }
+
+    public function tracksByImei(): bool
+    {
+        return $this->tracking_method === self::METHOD_IMEI;
+    }
+
+    public function getTrackingMethodLabelAttribute(): string
+    {
+        return $this->tracksByImei() ? 'IMEI' : 'Phone number';
+    }
+
+    private function maskIdentifier(string $value): string
+    {
+        $value = preg_replace('/\s+/', '', $value) ?? '';
+        $length = strlen($value);
 
         if ($length <= 4) {
             return str_repeat('*', $length);
@@ -88,7 +118,7 @@ class PhoneReport extends Model
         $end = $length > 7 ? 2 : 1;
         $hidden = max(3, $length - $start - $end);
 
-        return substr($phone, 0, $start).str_repeat('*', $hidden).substr($phone, -$end);
+        return substr($value, 0, $start).str_repeat('*', $hidden).substr($value, -$end);
     }
 
     public function getSimulationStatusLabelAttribute(): string

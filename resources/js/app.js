@@ -258,6 +258,32 @@ function initFlash() {
     });
 }
 
+function initTrackingMethodToggle() {
+    const radios = document.querySelectorAll('input[name="tracking_method"]');
+    const fields = document.querySelectorAll('[data-tracking-field]');
+
+    if (radios.length === 0 || fields.length === 0) {
+        return;
+    }
+
+    const sync = () => {
+        const selected = document.querySelector('input[name="tracking_method"]:checked')?.value || 'phone_number';
+
+        fields.forEach((field) => {
+            const active = field.dataset.trackingField === selected;
+            field.classList.toggle('hidden', !active);
+
+            field.querySelectorAll('input, select, textarea').forEach((input) => {
+                input.disabled = !active;
+                input.required = active;
+            });
+        });
+    };
+
+    radios.forEach((radio) => radio.addEventListener('change', sync));
+    sync();
+}
+
 function initCityAutocomplete() {
     const stateSelect = document.querySelector('[data-city-state]');
     const cityInput = document.querySelector('[data-city-input]');
@@ -619,6 +645,7 @@ function init() {
     initPasswordToggles();
     initConfirmForms();
     initFlash();
+    initTrackingMethodToggle();
     initCityAutocomplete();
     initHomeMap();
     initTrackingMap();

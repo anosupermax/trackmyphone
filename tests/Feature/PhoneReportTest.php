@@ -49,6 +49,60 @@ class PhoneReportTest extends TestCase
             ->assertSee('locations-by-state');
     }
 
+    public function test_report_create_page_offers_phone_number_or_imei_tracking(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->get('/reports/create')
+            ->assertOk()
+            ->assertSee('Track Using')
+            ->assertSee('Phone number')
+            ->assertSee('IMEI');
+    }
+
+    public function test_report_can_be_submitted_for_tracking_by_imei_without_a_phone_number(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->post('/reports', $this->validPayload([
+            'tracking_method' => PhoneReport::METHOD_IMEI,
+            'phone_number' => '',
+        ]));
+
+        $report = PhoneReport::firstOrFail();
+
+        $response->assertRedirect(route('reports.payment.show', $report));
+
+        $this->assertSame(PhoneReport::METHOD_IMEI, $report->tracking_method);
+        $this->assertNull($report->phone_number);
+        $this->assertSame('356789012345678', $report->imei);
+        $this->assertSame('3567*********78', $report->masked_identifier);
+    }
+
+    public function test_imei_tracking_requires_an_imei_number(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post('/reports', $this->validPayload([
+            'tracking_method' => PhoneReport::METHOD_IMEI,
+            'imei' => '',
+        ]))->assertSessionHasErrors('imei');
+
+        $this->assertDatabaseCount('phone_reports', 0);
+    }
+
+    public function test_phone_number_tracking_requires_a_phone_number(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)->post('/reports', $this->validPayload([
+            'tracking_method' => PhoneReport::METHOD_PHONE_NUMBER,
+            'phone_number' => '',
+        ]))->assertSessionHasErrors('phone_number');
+
+        $this->assertDatabaseCount('phone_reports', 0);
+    }
+
     public function test_submitting_a_report_starts_the_demo_simulation(): void
     {
         $user = User::factory()->create();
