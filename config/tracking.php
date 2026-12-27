@@ -3,7 +3,7 @@
 return [
     'update_interval_minutes' => 30,
 
-    'support_email' => env('SUPPORT_EMAIL', 'support@track-myphone.ng'),
+    'support_email' => env('SUPPORT_EMAIL', 'support@track-myphone.com'),
 
     'nigeria_bounds' => [
         'lat_min' => 4.0,
