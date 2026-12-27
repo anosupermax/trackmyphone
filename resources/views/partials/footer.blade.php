@@ -3,9 +3,6 @@
         <div class="grid gap-10 lg:grid-cols-12">
             <div class="lg:col-span-5">
                 @include('partials.brand')
-                <p class="mt-5 max-w-md text-sm leading-relaxed text-slate-400">
-                    Track My Phone is an instant phone-tracking demo platform for viewing a sample tracking journey on a map. It is built to showcase how instant tracking works, not to locate real devices.
-                </p>
             </div>
 
             <div class="lg:col-span-2">
