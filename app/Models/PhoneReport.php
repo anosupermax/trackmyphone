@@ -17,7 +17,7 @@ class PhoneReport extends Model
 
     public const STATUS_COMPLETED = 'completed';
 
-    public const TRACKING_FEE = 100;
+    public const TRACKING_FEE = 25000;
 
     protected $fillable = [
         'user_id',

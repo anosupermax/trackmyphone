@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
+use App\Services\AdminNotifier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -16,7 +17,7 @@ class RegisteredUserController extends Controller
         return view('auth.register');
     }
 
-    public function store(RegisterRequest $request): RedirectResponse
+    public function store(RegisterRequest $request, AdminNotifier $notifier): RedirectResponse
     {
         $data = $request->validated();
 
@@ -27,6 +28,8 @@ class RegisteredUserController extends Controller
             'password' => $data['password'],
             'is_active' => true,
         ]);
+
+        $notifier->registration($user);
 
         Auth::guard('web')->login($user);
         $request->session()->regenerate();

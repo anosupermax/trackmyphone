@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePhoneReportRequest;
 use App\Models\DemoLocation;
 use App\Models\PhoneReport;
+use App\Services\AdminNotifier;
 use App\Services\DemoTrackingService;
 use App\Services\PaystackService;
 use Illuminate\Http\JsonResponse;
@@ -19,9 +20,10 @@ use RuntimeException;
 
 class PhoneReportController extends Controller
 {
-    public function __construct(private readonly DemoTrackingService $tracking)
-    {
-    }
+    public function __construct(
+        private readonly DemoTrackingService $tracking,
+        private readonly AdminNotifier $notifier,
+    ) {}
 
     public function index(Request $request): View
     {
@@ -127,6 +129,8 @@ class PhoneReportController extends Controller
         } catch (RuntimeException $exception) {
             report($exception);
 
+            $this->notifier->paymentFailed($report, 'Could not start payment: '.$exception->getMessage(), $reference);
+
             return redirect()->route('reports.payment.show', $report)
                 ->with('error', 'Unable to start the payment right now. Please try again.');
         }
@@ -148,6 +152,8 @@ class PhoneReportController extends Controller
         $reference = $request->query('reference', $request->query('trxref'));
 
         if (! is_string($reference) || $reference === '' || $report->payment_reference === null || ! hash_equals($report->payment_reference, $reference)) {
+            $this->notifier->paymentFailed($report, 'Payment reference is missing or does not match this report.', is_string($reference) ? $reference : null);
+
             return redirect()->route('reports.payment.show', $report)
                 ->with('error', 'Payment reference is missing or does not match this report.');
         }
@@ -156,6 +162,8 @@ class PhoneReportController extends Controller
             $paystack->verify($reference, $report);
         } catch (RuntimeException $exception) {
             report($exception);
+
+            $this->notifier->paymentFailed($report, 'Payment verification failed: '.$exception->getMessage(), $reference);
 
             return redirect()->route('reports.payment.show', $report)
                 ->with('error', 'Payment could not be confirmed. Please try again.');
@@ -173,9 +181,13 @@ class PhoneReportController extends Controller
         } catch (RuntimeException $exception) {
             report($exception);
 
+            $this->notifier->paymentFailed($report, 'Payment was received but tracking could not start: '.$exception->getMessage(), $reference);
+
             return redirect()->route('reports.payment.show', $report)
                 ->with('error', 'Payment was received, but tracking could not start right now. Please try again.');
         }
+
+        $this->notifier->paymentSuccessful($report->refresh(), $reference);
 
         return redirect()->route('reports.show', $report)
             ->with('status', 'Payment confirmed. Your tracking session is now active.');

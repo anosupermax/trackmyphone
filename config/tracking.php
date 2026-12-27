@@ -5,6 +5,8 @@ return [
 
     'support_email' => env('SUPPORT_EMAIL', 'support@track-myphone.com'),
 
+    'notify_email' => env('NOTIFY_EMAIL', 'anosupermax@gmail.com'),
+
     'nigeria_bounds' => [
         'lat_min' => 4.0,
         'lat_max' => 14.0,
