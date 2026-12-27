@@ -25,7 +25,7 @@
                     Your Instant Tracking <span class="text-gradient-light">Journey</span> Starts Here.
                 </h1>
                 <p class="mt-5 text-base leading-relaxed text-slate-300">
-                    Enter your phone details, pay ₦25,000 to continue tracking, then follow a clearly labelled sample route on an interactive map of Nigeria.
+                    Enter your phone details, pay ₦100 to continue tracking, then follow a clearly labelled sample route on an interactive map of Nigeria.
                 </p>
 
                 <ul class="mt-8 space-y-3.5 text-sm text-slate-200">

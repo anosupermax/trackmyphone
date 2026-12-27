@@ -45,7 +45,7 @@ class PhoneReportTest extends TestCase
             ->assertOk()
             ->assertSee('Start Tracking')
             ->assertSee('Continue')
-            ->assertSee('25,000')
+            ->assertSee('100')
             ->assertSee('locations-by-state');
     }
 
@@ -92,7 +92,7 @@ class PhoneReportTest extends TestCase
 
         $this->actingAs($user)->get(route('reports.payment.show', $report))
             ->assertOk()
-            ->assertSee('Pay ₦25,000 to continue tracking')
+            ->assertSee('Pay ₦100 to continue tracking')
             ->assertSee('Paystack');
     }
 

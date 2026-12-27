@@ -52,7 +52,7 @@
             <div class="flex items-start gap-3.5">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'shield-check', 'class' => 'h-5 w-5'])</span>
                 <div>
-                    <p class="text-2xl font-extrabold tracking-tight text-navy-900">&#8358;25,000</p>
+                    <p class="text-2xl font-extrabold tracking-tight text-navy-900">&#8358;100</p>
                     <p class="text-xs font-semibold text-slate-500">One-time tracking fee</p>
                 </div>
             </div>
@@ -105,7 +105,7 @@
                 <div class="card p-6">
                     <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'lock-closed', 'class' => 'h-6 w-6'])</span>
                     <h3 class="mt-5 text-lg font-extrabold tracking-tight text-navy-900">2. Pay securely with Paystack</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Continue to a payment page and complete the one-time &#8358;25,000 tracking fee through Paystack's secure checkout. Tracking starts as soon as payment is confirmed.</p>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Continue to a payment page and complete the one-time &#8358;100 tracking fee through Paystack's secure checkout. Tracking starts as soon as payment is confirmed.</p>
                 </div>
                 <div class="card p-6">
                     <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'map-pin', 'class' => 'h-6 w-6'])</span>
@@ -152,7 +152,7 @@
                                 Ready to start?
                             </span>
                             <h3 class="mt-5 text-2xl font-extrabold tracking-tight sm:text-3xl">Start tracking your phone today</h3>
-                            <p class="mt-3 text-sm leading-relaxed text-slate-300">Create an account or log in, fill the short form and complete the &#8358;25,000 payment to open your tracking dashboard.</p>
+                            <p class="mt-3 text-sm leading-relaxed text-slate-300">Create an account or log in, fill the short form and complete the &#8358;100 payment to open your tracking dashboard.</p>
                             <div class="mt-7 flex flex-col gap-3 sm:flex-row">
                                 @auth
                                     <a href="{{ route('reports.create') }}" class="btn-primary">Start Tracking @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])</a>

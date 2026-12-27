@@ -2,7 +2,7 @@
 
 @section('title', 'Complete Payment')
 @section('header', 'Complete Payment')
-@section('subheader', 'Pay ₦25,000 to continue tracking')
+@section('subheader', 'Pay ₦100 to continue tracking')
 
 @section('content')
     <div class="grid gap-6 xl:grid-cols-12">
