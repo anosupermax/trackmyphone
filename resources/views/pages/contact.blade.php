@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Contact — Track My Phone')
-@section('meta_description', 'Contact the Track My Phone support team for help with your account, payments or tracking reports.')
+@section('meta_description', 'Contact the Track My Phone support team for help with your account, payments or tracking sessions.')
 
 @section('content')
     <section class="hero-glow bg-grid-light relative overflow-hidden py-16 text-white sm:py-20 lg:py-24">
@@ -14,7 +14,7 @@
             </span>
             <h1 class="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">Contact Us</h1>
             <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Questions about your account, a payment or a tracking report? Reach out to the Track My Phone support team and we will get back to you.
+                Questions about your account, a payment or a tracking session? Reach out to the Track My Phone support team and we will get back to you.
             </p>
         </div>
     </section>
@@ -51,7 +51,7 @@
                         Lost your phone?
                     </h2>
                     <p class="mt-3 text-sm leading-relaxed text-slate-600">
-                        Report the theft to the Nigeria Police Force and ask your network provider to block the device and SIM as soon as possible. Keep your report ID and payment reference ready if you contact support about a tracking session.
+                        Report the theft to the nearest police station and ask your network provider to block the device and SIM as soon as possible. Keep your report ID and payment reference ready if you contact support about a tracking session.
                     </p>
                 </div>
 

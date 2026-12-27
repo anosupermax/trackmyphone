@@ -23,7 +23,7 @@
                             Lost your phone in real life?
                         </p>
                         <p class="mt-2 text-sm leading-relaxed text-slate-600">
-                            Report the theft to the Nigeria Police Force and ask your network provider to block the device and SIM. Track My Phone only shows sample data and cannot locate real phones.
+                            Report the theft to the nearest police station and ask your network provider to block the device and SIM. Track My Phone only shows sample data and cannot locate real phones.
                         </p>
                     </div>
                 </div>
@@ -34,7 +34,7 @@
                             $faqs = [
                                 [
                                     'q' => 'Is Track My Phone a real phone tracking service?',
-                                    'a' => 'No. Track My Phone is a phone recovery reporting platform. It does not connect to mobile networks, devices or law-enforcement systems. The locations shown are taken from a predefined list of Nigerian places and are clearly labelled as sample data. They are never the actual location of a phone.',
+                                    'a' => 'No. Track My Phone is an instant phone-tracking demo platform. It does not connect to mobile networks, devices or law-enforcement systems. The locations shown are taken from a predefined list of Nigerian places and are clearly labelled as sample data. They are never the actual location of a phone.',
                                 ],
                                 [
                                     'q' => 'How does the location engine choose a location?',

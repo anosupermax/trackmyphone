@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Track My Phone — Your Phone Recovery Journey Starts Here')
+@section('title', 'Track My Phone — Your Instant Tracking Journey Starts Here')
 
 @section('content')
     {{-- Hero --}}
@@ -11,11 +11,11 @@
             <div class="lg:col-span-6 xl:col-span-6">
                 <span class="eyebrow-light fade-up">
                     @include('partials.icon', ['name' => 'signal', 'class' => 'h-3.5 w-3.5'])
-                    Phone recovery &amp; tracking platform &middot; Nigeria
+                    Instant tracking demo platform &middot; Nigeria
                 </span>
 
                 <h1 class="fade-up-delay-1 mt-6 text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-5xl xl:text-6xl">
-                    Your Phone Recovery <span class="text-gradient-light">Journey</span> Starts Here.
+                    Your Instant Tracking <span class="text-gradient-light">Journey</span> Starts Here.
                 </h1>
 
                 <p class="fade-up-delay-2 mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
@@ -33,7 +33,7 @@
                         </a>
                     @else
                         <a href="{{ route('register') }}" class="btn-primary btn-lg">
-                            Start your report
+                            Start tracking
                             @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])
                         </a>
                     @endauth
@@ -198,13 +198,6 @@
                     <h2 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl">
                         A guided, honest look at how phone recovery reporting works.
                     </h2>
-                    <p class="mt-5 text-base leading-relaxed text-slate-600">
-                        Track My Phone lets you enter the details of a stolen or missing phone and then watch how a location-tracking dashboard would look in practice. When you fill the form and complete the ₦25,000 payment, our tracking engine picks a predefined place inside the state you selected and plots it on a map.
-                    </p>
-                    <p class="mt-4 text-base leading-relaxed text-slate-600">
-                        Every {{ $intervalMinutes }} minutes tracking moves to another predefined location in the same state and saves the update to your report history &mdash; driven by the server, so it keeps running even after you close your browser.
-                    </p>
-
                     <ul class="mt-7 space-y-3 text-sm text-slate-600">
                         <li class="flex items-start gap-3">
                             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">@include('partials.icon', ['name' => 'check', 'class' => 'h-3.5 w-3.5'])</span>
@@ -260,9 +253,9 @@
                         @include('partials.icon', ['name' => 'sparkles', 'class' => 'h-3.5 w-3.5'])
                         Ready when you are
                     </span>
-                    <h2 class="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">See the recovery journey for yourself</h2>
+                    <h2 class="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">See the instant tracking demo for yourself</h2>
                     <p class="mt-4 text-base leading-relaxed text-slate-300">
-                        Create an account, submit a sample report and watch the sample route unfold across Nigeria &mdash; always clearly labelled as sample data.
+                        Create an account, enter sample phone details and watch the sample route unfold across Nigeria &mdash; always clearly labelled as sample data.
                     </p>
                     <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                         @auth

@@ -22,7 +22,7 @@ class PublicPagesTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSee('Your Phone Recovery');
+        $response->assertSee('Your Instant Tracking');
         $response->assertSee('What is Track My Phone?');
         $response->assertSee(route('about'));
         $response->assertSee(route('contact'));

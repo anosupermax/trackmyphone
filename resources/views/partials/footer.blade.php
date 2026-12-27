@@ -4,7 +4,7 @@
             <div class="lg:col-span-5">
                 @include('partials.brand')
                 <p class="mt-5 max-w-md text-sm leading-relaxed text-slate-400">
-                    Track My Phone is a phone recovery reporting platform for reporting stolen or missing phones and viewing a sample recovery journey on a map. It is built to showcase a modern reporting workflow, not to locate real devices.
+                    Track My Phone is an instant phone-tracking demo platform for viewing a sample tracking journey on a map. It is built to showcase how instant tracking works, not to locate real devices.
                 </p>
             </div>
 
@@ -57,7 +57,7 @@
         </div>
 
         <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {{ date('Y') }} TRACK MY PHONE. Phone recovery reporting platform &mdash; not a real phone-tracking service.</p>
+            <p>&copy; {{ date('Y') }} TRACK MY PHONE. Instant phone-tracking demo &mdash; not a real phone-tracking service.</p>
             <p class="flex items-center gap-2">
                 @include('partials.icon', ['name' => 'shield-check', 'class' => 'h-4 w-4 text-brand-400'])
                 Built with Laravel, MySQL, Tailwind CSS &amp; Leaflet / OpenStreetMap

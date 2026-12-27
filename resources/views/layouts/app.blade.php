@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Track My Phone — Phone Recovery & Location Platform')</title>
-    <meta name="description" content="@yield('meta_description', 'Track My Phone is a phone recovery reporting platform for tracking stolen or missing phones on a map across all 36 Nigerian states and the FCT.')">
+    <title>@yield('title', 'Track My Phone — Instant Phone Tracking Demo')</title>
+    <meta name="description" content="@yield('meta_description', 'Track My Phone is an instant phone-tracking demo platform showing how a location-tracking dashboard looks on a map across all 36 Nigerian states and the FCT.')">
     <meta name="theme-color" content="#071B33">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])

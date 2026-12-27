@@ -19,10 +19,10 @@
             <div class="relative z-10 max-w-lg">
                 <span class="eyebrow-light">
                     @include('partials.icon', ['name' => 'signal', 'class' => 'h-3.5 w-3.5'])
-                    Phone recovery platform
+                    Instant tracking demo
                 </span>
                 <h1 class="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight xl:text-5xl">
-                    Your Phone Recovery <span class="text-gradient-light">Journey</span> Starts Here.
+                    Your Instant Tracking <span class="text-gradient-light">Journey</span> Starts Here.
                 </h1>
                 <p class="mt-5 text-base leading-relaxed text-slate-300">
                     Enter your phone details, pay ₦25,000 to continue tracking, then follow a clearly labelled sample route on an interactive map of Nigeria.
@@ -46,7 +46,7 @@
 
             <div class="relative z-10 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 text-xs leading-relaxed text-slate-300 backdrop-blur">
                 @include('partials.icon', ['name' => 'information-circle', 'class' => 'mt-0.5 h-4 w-4 shrink-0 text-brand-300'])
-                <p>Track My Phone is a phone recovery reporting platform. Sample locations are not real device locations and must never be treated as verified coordinates.</p>
+                <p>Track My Phone is an instant phone-tracking demo platform. Sample locations are not real device locations and must never be treated as verified coordinates.</p>
             </div>
 
             <div class="pointer-events-none absolute -right-24 top-1/2 hidden h-[420px] w-[420px] -translate-y-1/2 rounded-full border border-white/10 xl:block"></div>
@@ -72,7 +72,7 @@
             </main>
 
             <footer class="px-5 pb-6 text-center text-xs text-slate-400 sm:px-8">
-                &copy; {{ date('Y') }} TRACK MY PHONE &mdash; phone recovery reporting platform. Sample locations only.
+                &copy; {{ date('Y') }} TRACK MY PHONE &mdash; instant phone-tracking demo platform. Sample locations only.
             </footer>
         </div>
     </div>

@@ -97,7 +97,7 @@
             </main>
 
             <footer class="border-t border-mist-100 bg-white/60 px-4 py-4 text-center text-[11px] text-slate-500 sm:px-6 lg:px-8">
-                &copy; {{ date('Y') }} TRACK MY PHONE &mdash; phone recovery reporting platform. Sample locations are not real device locations.
+                &copy; {{ date('Y') }} TRACK MY PHONE &mdash; instant phone-tracking demo platform. Sample locations are not real device locations.
             </footer>
         </div>
     </div>

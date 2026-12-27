@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'About — Track My Phone')
-@section('meta_description', 'Learn about Track My Phone, a phone recovery reporting platform covering all 36 Nigerian states and the FCT.')
+@section('meta_description', 'Learn about Track My Phone, an instant phone-tracking demo platform covering all 36 Nigerian states and the FCT.')
 
 @section('content')
     <section class="hero-glow bg-grid-light relative overflow-hidden py-16 text-white sm:py-20 lg:py-24">
@@ -14,7 +14,7 @@
             </span>
             <h1 class="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">About Track My Phone</h1>
             <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Track My Phone is a phone recovery reporting platform built for Nigeria. Enter the details of a stolen or missing phone, complete a secure payment, and follow a tracking dashboard on an interactive map across all {{ $stateCount }} states and the Federal Capital Territory.
+                Track My Phone is an instant phone-tracking demo platform built for Nigeria. Enter the details of a phone, complete a secure payment, and follow a tracking dashboard on an interactive map across all {{ $stateCount }} states and the Federal Capital Territory.
             </p>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="{{ route('start-tracking') }}" class="btn-primary btn-lg">
@@ -68,12 +68,12 @@
                         Our mission
                     </span>
                     <h2 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl">
-                        Making phone recovery reporting simple, clear and private.
+                        Making sample phone tracking simple, clear and private.
                     </h2>
                 </div>
                 <div class="space-y-4 text-base leading-relaxed text-slate-600 lg:col-span-7">
                     <p>
-                        Losing a phone is stressful. Track My Phone gives you one place to record what happened, pay for a tracking session and follow every location update on a clear, interactive map of Nigeria.
+                        Track My Phone gives you one place to enter your phone details, pay for a tracking session and follow every location update on a clear, interactive map of Nigeria.
                     </p>
                     <p>
                         Every report is tied to your account and receives a unique report ID. Once your payment is confirmed, the tracking dashboard begins with a location inside the state you selected and continues to add new locations every {{ $intervalMinutes }} minutes from the server, so updates keep arriving even when your browser is closed.
@@ -125,7 +125,7 @@
                         What we stand for
                     </span>
                     <h2 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl">
-                        Privacy, clarity and straightforward reporting.
+                        Privacy, clarity and straightforward tracking.
                     </h2>
                     <ul class="mt-7 space-y-3.5 text-sm text-slate-600">
                         <li class="flex items-start gap-3">

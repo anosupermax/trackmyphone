@@ -140,7 +140,7 @@
             </div>
         </div>
 
-        <p class="foot">Track My Phone is a phone recovery reporting platform. It does not track real phones or real people.</p>
+        <p class="foot">Track My Phone is an instant phone-tracking demo platform. It does not track real phones or real people.</p>
     </main>
 </body>
 </html>

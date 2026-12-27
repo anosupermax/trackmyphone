@@ -10,7 +10,7 @@
         </span>
         <h2 class="mt-4 text-2xl font-extrabold tracking-tight text-navy-900 sm:text-3xl">Create your account</h2>
         <p class="mt-2 text-sm leading-relaxed text-slate-500">
-            Register to start tracking your phone and follow its recovery journey. It only takes a minute.
+            Register to start tracking a phone and follow its sample tracking journey. It only takes a minute.
         </p>
 
         <form method="POST" action="{{ route('register.store') }}" class="mt-7 space-y-5" novalidate>
