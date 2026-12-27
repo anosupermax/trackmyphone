@@ -74,20 +74,6 @@ class PhoneReportController extends Controller
 
         try {
             $this->tracking->pickLocation($data['state']);
-
-            $report = $request->user()->phoneReports()->create([
-                'tracking_method' => $data['tracking_method'],
-                'phone_number' => $data['phone_number'] ?? null,
-                'phone_brand' => $data['phone_brand'],
-                'phone_model' => $data['phone_model'],
-                'imei' => $data['imei'] ?? null,
-                'demo_reference' => $data['demo_reference'] ?? null,
-                'state' => $data['state'],
-                'city' => $data['city'],
-                'stolen_at' => $data['stolen_at'],
-                'description' => $data['description'] ?? null,
-                'simulation_status' => PhoneReport::STATUS_PAUSED,
-            ]);
         } catch (RuntimeException $exception) {
             report($exception);
 
@@ -95,6 +81,20 @@ class PhoneReportController extends Controller
                 'state' => 'Tracking is not available in the selected state right now. Please choose another state.',
             ]);
         }
+
+        $report = $request->user()->phoneReports()->create([
+            'tracking_method' => $data['tracking_method'],
+            'phone_number' => $data['phone_number'] ?? null,
+            'phone_brand' => $data['phone_brand'],
+            'phone_model' => $data['phone_model'],
+            'imei' => $data['imei'] ?? null,
+            'demo_reference' => $data['demo_reference'] ?? null,
+            'state' => $data['state'],
+            'city' => $data['city'],
+            'stolen_at' => $data['stolen_at'],
+            'description' => $data['description'] ?? null,
+            'simulation_status' => PhoneReport::STATUS_PAUSED,
+        ]);
 
         return redirect()->route('reports.payment.show', $report)
             ->with('status', 'Your details have been saved. Pay ₦25,000 to continue tracking.');

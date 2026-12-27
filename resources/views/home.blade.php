@@ -18,10 +18,6 @@
                     Your Instant Tracking <span class="text-gradient-light">Journey</span> Starts Here.
                 </h1>
 
-                <p class="fade-up-delay-2 mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                    Enter your phone details, then follow a clearly labelled sample route on an interactive map. Every sample movement is chosen from predefined Nigerian locations across all {{ $stateCount }} states and the FCT.
-                </p>
-
                 <div class="fade-up-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
                     @auth
                         <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">
