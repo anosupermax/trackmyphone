@@ -21,7 +21,7 @@
 
     <section class="bg-white py-20 lg:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid gap-6 lg:grid-cols-3">
+            <div class="grid gap-6 sm:grid-cols-2">
                 <div class="card p-6 sm:p-7">
                     <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'envelope', 'class' => 'h-6 w-6'])</span>
                     <h2 class="mt-5 text-lg font-extrabold tracking-tight text-navy-900">Email support</h2>
@@ -42,16 +42,6 @@
                     </a>
                 </div>
 
-                <div class="card p-6 sm:p-7">
-                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'map-pin', 'class' => 'h-6 w-6'])</span>
-                    <h2 class="mt-5 text-lg font-extrabold tracking-tight text-navy-900">Office</h2>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Lagos, Nigeria</p>
-                    <p class="mt-4 text-sm font-bold text-navy-900">Monday &ndash; Friday</p>
-                    <p class="mt-1 flex items-center gap-2 text-sm text-slate-600">
-                        @include('partials.icon', ['name' => 'clock', 'class' => 'h-4 w-4 text-brand-600'])
-                        9:00 AM &ndash; 5:00 PM (WAT)
-                    </p>
-                </div>
             </div>
 
             <div class="mt-10 grid gap-6 lg:grid-cols-2">
