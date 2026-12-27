@@ -202,32 +202,27 @@ function initConfirmForms() {
     forms.forEach((form) => {
         form.addEventListener('submit', (event) => {
             if (form.dataset.confirmed === 'true') {
-                if (form.dataset.submitting === 'true') {
-                    event.preventDefault();
-                    return;
-                }
-
-                form.dataset.submitting = 'true';
-                form.querySelectorAll('button[type="submit"]').forEach((button) => {
-                    button.disabled = true;
-                });
-
                 return;
             }
 
             event.preventDefault();
 
-            if (window.confirm(form.dataset.confirm || 'Are you sure you want to continue?')) {
-                form.dataset.confirmed = 'true';
-                form.requestSubmit();
+            if (!window.confirm(form.dataset.confirm || 'Are you sure you want to continue?')) {
+                return;
             }
+
+            form.dataset.confirmed = 'true';
+            form.querySelectorAll('button[type="submit"]').forEach((button) => {
+                button.disabled = true;
+            });
+
+            HTMLFormElement.prototype.submit.call(form);
         });
     });
 
     window.addEventListener('pageshow', () => {
         forms.forEach((form) => {
             delete form.dataset.confirmed;
-            delete form.dataset.submitting;
             form.querySelectorAll('button[type="submit"]').forEach((button) => {
                 button.disabled = false;
             });

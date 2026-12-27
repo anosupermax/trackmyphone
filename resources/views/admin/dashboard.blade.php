@@ -54,7 +54,7 @@
         </section>
 
         {{-- Secondary stats --}}
-        <section class="card grid grid-cols-2 gap-4 p-5 sm:grid-cols-4" aria-label="Coverage statistics">
+        <section class="card grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 xl:grid-cols-5" aria-label="Coverage statistics">
             <div class="flex items-center gap-3">
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'map-pin', 'class' => 'h-5 w-5'])</span>
                 <div>
@@ -81,6 +81,14 @@
                 <div>
                     <p class="text-xl font-extrabold tracking-tight text-navy-900">{{ $stats['total_admins'] }}</p>
                     <p class="text-[11px] font-semibold text-slate-500">Administrator accounts</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'eye', 'class' => 'h-5 w-5'])</span>
+                <div>
+                    <p class="text-xl font-extrabold tracking-tight text-navy-900">{{ number_format($stats['visitors_today']) }}</p>
+                    <p class="text-[11px] font-semibold text-slate-500">Visitors today</p>
+                    <p class="text-[10px] font-semibold text-slate-400">{{ number_format($stats['total_visits']) }} total visits</p>
                 </div>
             </div>
         </section>

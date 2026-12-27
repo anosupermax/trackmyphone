@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AdminUser;
 use App\Models\DemoLocation;
 use App\Models\LocationHistory;
 use App\Models\PhoneReport;
 use App\Models\User;
+use App\Models\WebsiteVisit;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -26,7 +28,9 @@ class DashboardController extends Controller
             'active_locations' => DemoLocation::where('is_active', true)->count(),
             'states_covered' => DemoLocation::query()->distinct()->count('state'),
             'reports_last_7_days' => PhoneReport::where('created_at', '>=', now()->subDays(7))->count(),
-            'total_admins' => \App\Models\AdminUser::count(),
+            'visitors_today' => WebsiteVisit::whereDate('visited_date', today())->count(),
+            'total_visits' => WebsiteVisit::count(),
+            'total_admins' => AdminUser::count(),
         ];
 
         $recentReports = PhoneReport::with('user')
