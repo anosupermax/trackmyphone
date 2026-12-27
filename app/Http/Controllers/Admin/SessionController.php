@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\PhoneReport;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -51,5 +52,13 @@ class SessionController extends Controller
             'filters' => $filters,
             'states' => config('nigeria.states'),
         ]);
+    }
+
+    public function destroy(PhoneReport $session): RedirectResponse
+    {
+        $code = $session->report_code;
+        $session->delete();
+
+        return back()->with('status', "Tracking session {$code} and its location history were permanently deleted.");
     }
 }

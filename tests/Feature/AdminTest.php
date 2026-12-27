@@ -6,6 +6,7 @@ use App\Models\AdminUser;
 use App\Models\DemoLocation;
 use App\Models\PhoneReport;
 use App\Models\User;
+use App\Services\DemoTrackingService;
 use Database\Seeders\DemoLocationSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\CreatesPhoneReports;
@@ -104,6 +105,41 @@ class AdminTest extends TestCase
             ->assertOk()
             ->assertSee('Danger zone')
             ->assertSee('Ikeja');
+
+        $this->asAdmin()->get('/admin/administrators')
+            ->assertOk()
+            ->assertSee('Administrator accounts')
+            ->assertSee('admin@example.com')
+            ->assertSee('Signed in');
+    }
+
+    public function test_admin_can_delete_other_administrators_but_not_themselves(): void
+    {
+        $other = AdminUser::create([
+            'name' => 'Second Admin',
+            'email' => 'second-admin@example.com',
+            'password' => 'AdminPass@12345',
+        ]);
+
+        $this->asAdmin()->get('/admin/administrators')
+            ->assertOk()
+            ->assertSee('admin@example.com')
+            ->assertSee($other->email)
+            ->assertSee('Second Admin');
+
+        $this->asAdmin()->from('/admin/administrators')
+            ->delete(route('admin.administrators.destroy', $this->admin))
+            ->assertRedirect('/admin/administrators')
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseHas('admin_users', ['id' => $this->admin->id]);
+
+        $this->asAdmin()->delete(route('admin.administrators.destroy', $other))
+            ->assertRedirect(route('admin.administrators.index'))
+            ->assertSessionHas('status');
+
+        $this->assertDatabaseMissing('admin_users', ['id' => $other->id]);
+        $this->assertDatabaseHas('admin_users', ['id' => $this->admin->id]);
     }
 
     public function test_admin_can_toggle_and_delete_users(): void
@@ -172,6 +208,61 @@ class AdminTest extends TestCase
 
         $this->assertDatabaseMissing('phone_reports', ['id' => $report->id]);
         $this->assertDatabaseCount('location_history', 0);
+    }
+
+    public function test_admin_can_delete_tracking_sessions(): void
+    {
+        $user = User::factory()->create();
+        $report = $this->makeReport($user);
+
+        $this->assertGreaterThan(0, $report->locationHistory()->count());
+
+        $this->asAdmin()->from('/admin/tracking-sessions')
+            ->delete(route('admin.sessions.destroy', $report))
+            ->assertRedirect('/admin/tracking-sessions')
+            ->assertSessionHas('status');
+
+        $this->assertDatabaseMissing('phone_reports', ['id' => $report->id]);
+        $this->assertDatabaseMissing('location_history', ['phone_report_id' => $report->id]);
+    }
+
+    public function test_admin_can_delete_location_history_updates(): void
+    {
+        $user = User::factory()->create();
+        $report = $this->makeReport($user);
+
+        app(DemoTrackingService::class)->advance($report, null, true);
+        $report->refresh();
+
+        $this->assertSame(2, $report->locationHistory()->count());
+
+        $first = $report->locationHistory()->reorder('update_number', 'asc')->firstOrFail();
+        $latest = $report->locationHistory()->reorder('update_number', 'desc')->firstOrFail();
+
+        $this->asAdmin()->from('/admin/location-history')
+            ->delete(route('admin.history.destroy', $latest))
+            ->assertRedirect('/admin/location-history')
+            ->assertSessionHas('status');
+
+        $report->refresh();
+
+        $this->assertDatabaseMissing('location_history', ['id' => $latest->id]);
+        $this->assertSame($first->demo_location_id, $report->current_demo_location_id);
+        $this->assertSame($first->city, $report->current_city);
+        $this->assertEquals($first->latitude, $report->current_latitude);
+
+        $this->asAdmin()->from('/admin/location-history')
+            ->delete(route('admin.history.destroy', $first))
+            ->assertRedirect('/admin/location-history');
+
+        $report->refresh();
+
+        $this->assertDatabaseCount('location_history', 0);
+        $this->assertNull($report->current_demo_location_id);
+        $this->assertNull($report->current_city);
+        $this->assertNull($report->current_latitude);
+        $this->assertNull($report->current_longitude);
+        $this->assertNull($report->last_simulated_at);
     }
 
     public function test_admin_can_create_update_toggle_and_delete_demo_locations(): void

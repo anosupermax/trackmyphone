@@ -272,7 +272,7 @@
                                 <th class="table-th">City</th>
                                 <th class="table-th">Sample coordinates</th>
                                 <th class="table-th">Recorded at</th>
-                                <th class="table-th text-right">Map</th>
+                                <th class="table-th text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-mist-100">
@@ -296,11 +296,21 @@
                                         <span class="block font-semibold text-navy-900">{{ $point->simulated_at?->format('j M Y') }}</span>
                                         <span class="block text-xs text-slate-400">{{ $point->simulated_at?->format('g:i A') }}</span>
                                     </td>
-                                    <td class="table-td text-right">
-                                        <button type="button" class="btn-white btn-sm" data-map-point="{{ $point->id }}" data-map-number="{{ $point->update_number }}">
-                                            @include('partials.icon', ['name' => 'map-pin', 'class' => 'h-3.5 w-3.5'])
-                                            View
-                                        </button>
+                                    <td class="table-td">
+                                        <div class="flex flex-wrap items-center justify-end gap-2">
+                                            <button type="button" class="btn-white btn-sm" data-map-point="{{ $point->id }}" data-map-number="{{ $point->update_number }}">
+                                                @include('partials.icon', ['name' => 'map-pin', 'class' => 'h-3.5 w-3.5'])
+                                                View
+                                            </button>
+                                            <form method="POST" action="{{ route('admin.history.destroy', $point) }}" data-confirm="Permanently delete location update #{{ $point->update_number }} ({{ $point->city }}, {{ $point->state }})? This cannot be undone.">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn-soft-danger btn-sm">
+                                                    @include('partials.icon', ['name' => 'trash', 'class' => 'h-3.5 w-3.5'])
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach

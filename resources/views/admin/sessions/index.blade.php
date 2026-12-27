@@ -73,7 +73,7 @@
                                 <th class="table-th">Updates</th>
                                 <th class="table-th">Status</th>
                                 <th class="table-th">Last / next update</th>
-                                <th class="table-th text-right">Action</th>
+                                <th class="table-th text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-mist-100">
@@ -110,11 +110,21 @@
                                             <span class="block text-xs text-slate-400">Completed</span>
                                         @endif
                                     </td>
-                                    <td class="table-td text-right">
-                                        <a href="{{ route('admin.reports.show', $session) }}" class="btn-white btn-sm">
-                                            @include('partials.icon', ['name' => 'eye', 'class' => 'h-3.5 w-3.5'])
-                                            Inspect
-                                        </a>
+                                    <td class="table-td">
+                                        <div class="flex flex-wrap items-center justify-end gap-2">
+                                            <a href="{{ route('admin.reports.show', $session) }}" class="btn-white btn-sm">
+                                                @include('partials.icon', ['name' => 'eye', 'class' => 'h-3.5 w-3.5'])
+                                                Inspect
+                                            </a>
+                                            <form method="POST" action="{{ route('admin.sessions.destroy', $session) }}" data-confirm="Permanently delete tracking session {{ $session->report_code }} and its entire location history? This cannot be undone.">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn-soft-danger btn-sm">
+                                                    @include('partials.icon', ['name' => 'trash', 'class' => 'h-3.5 w-3.5'])
+                                                    Delete
+                                                </button>
+                                            </form>
+                                        </div>
                                     </td>
                                 </tr>
                             @endforeach

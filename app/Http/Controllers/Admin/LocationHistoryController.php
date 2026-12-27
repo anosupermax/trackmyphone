@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\LocationHistory;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -46,5 +47,39 @@ class LocationHistoryController extends Controller
             'filters' => $filters,
             'states' => config('nigeria.states'),
         ]);
+    }
+
+    public function destroy(LocationHistory $history): RedirectResponse
+    {
+        $updateNumber = $history->update_number;
+        $report = $history->phoneReport;
+
+        $history->delete();
+
+        if ($report !== null) {
+            $latest = $report->locationHistory()
+                ->reorder('update_number', 'desc')
+                ->first();
+
+            if ($latest !== null) {
+                $report->forceFill([
+                    'current_demo_location_id' => $latest->demo_location_id,
+                    'current_city' => $latest->city,
+                    'current_latitude' => $latest->latitude,
+                    'current_longitude' => $latest->longitude,
+                    'last_simulated_at' => $latest->simulated_at,
+                ])->save();
+            } else {
+                $report->forceFill([
+                    'current_demo_location_id' => null,
+                    'current_city' => null,
+                    'current_latitude' => null,
+                    'current_longitude' => null,
+                    'last_simulated_at' => null,
+                ])->save();
+            }
+        }
+
+        return back()->with('status', "Location update #{$updateNumber} was permanently deleted.");
     }
 }

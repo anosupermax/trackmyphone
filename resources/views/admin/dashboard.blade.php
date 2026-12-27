@@ -137,8 +137,15 @@
                                         </td>
                                         <td class="table-td">{{ $report->state }}</td>
                                         <td class="table-td"><x-status-badge :status="$report->simulation_status" /></td>
-                                        <td class="table-td text-right">
-                                            <a href="{{ route('admin.reports.show', $report) }}" class="btn-white btn-sm">Inspect</a>
+                                        <td class="table-td">
+                                            <div class="flex flex-wrap items-center justify-end gap-2">
+                                                <a href="{{ route('admin.reports.show', $report) }}" class="btn-white btn-sm">Inspect</a>
+                                                <form method="POST" action="{{ route('admin.reports.destroy', $report) }}" data-confirm="Permanently delete report {{ $report->report_code }} and its entire location history? This cannot be undone.">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn-soft-danger btn-sm">Delete</button>
+                                                </form>
+                                            </div>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -171,6 +178,13 @@
                                         <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">{{ \Illuminate\Support\Str::plural('report', $user->phone_reports_count) }}</p>
                                     </div>
                                     <span class="h-2 w-2 shrink-0 rounded-full {{ $user->is_active ? 'bg-emerald-500' : 'bg-rose-500' }}" title="{{ $user->is_active ? 'Active' : 'Deactivated' }}"></span>
+                                    <form method="POST" action="{{ route('admin.users.destroy', $user) }}" data-confirm="Permanently delete {{ $user->full_name }} and all {{ $user->phone_reports_count }} of their reports? This cannot be undone.">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn-soft-danger btn-sm" aria-label="Delete {{ $user->full_name }}" title="Delete user">
+                                            @include('partials.icon', ['name' => 'trash', 'class' => 'h-3.5 w-3.5'])
+                                        </button>
+                                    </form>
                                 </li>
                             @endforeach
                         </ul>
@@ -202,6 +216,13 @@
                                         </p>
                                     </div>
                                     <span class="whitespace-nowrap text-[11px] font-semibold text-slate-400">{{ $update->simulated_at?->diffForHumans(short: true) }}</span>
+                                    <form method="POST" action="{{ route('admin.history.destroy', $update) }}" data-confirm="Permanently delete location update #{{ $update->update_number }} ({{ $update->city }}, {{ $update->state }})? This cannot be undone.">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn-soft-danger btn-sm" aria-label="Delete location update {{ $update->update_number }}" title="Delete update">
+                                            @include('partials.icon', ['name' => 'trash', 'class' => 'h-3.5 w-3.5'])
+                                        </button>
+                                    </form>
                                 </li>
                             @endforeach
                         </ul>

@@ -67,6 +67,10 @@
                     @include('partials.icon', ['name' => 'map-pin', 'class' => 'h-5 w-5 shrink-0'])
                     <span>Locations</span>
                 </a>
+                <a href="{{ route('admin.administrators.index') }}" class="sidebar-link {{ request()->routeIs('admin.administrators.*') ? 'sidebar-link-active' : '' }}">
+                    @include('partials.icon', ['name' => 'shield-check', 'class' => 'h-5 w-5 shrink-0'])
+                    <span>Administrators</span>
+                </a>
                 <a href="{{ route('home') }}" class="sidebar-link">
                     @include('partials.icon', ['name' => 'external', 'class' => 'h-5 w-5 shrink-0'])
                     <span>View Website</span>

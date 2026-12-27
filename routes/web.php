@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AdministratorController as AdminAdministratorController;
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\DemoLocationController as AdminDemoLocationController;
@@ -102,7 +103,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/reports/{report}', [AdminReportController::class, 'destroy'])->name('reports.destroy');
 
         Route::get('/tracking-sessions', [AdminSessionController::class, 'index'])->name('sessions.index');
+        Route::delete('/tracking-sessions/{session}', [AdminSessionController::class, 'destroy'])->name('sessions.destroy');
         Route::get('/location-history', [AdminLocationHistoryController::class, 'index'])->name('history.index');
+        Route::delete('/location-history/{history}', [AdminLocationHistoryController::class, 'destroy'])->name('history.destroy');
 
         Route::get('/locations', [AdminDemoLocationController::class, 'index'])->name('locations.index');
         Route::get('/locations/create', [AdminDemoLocationController::class, 'create'])->name('locations.create');
@@ -111,5 +114,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/locations/{location}', [AdminDemoLocationController::class, 'update'])->name('locations.update');
         Route::patch('/locations/{location}/toggle', [AdminDemoLocationController::class, 'toggle'])->name('locations.toggle');
         Route::delete('/locations/{location}', [AdminDemoLocationController::class, 'destroy'])->name('locations.destroy');
+
+        Route::get('/administrators', [AdminAdministratorController::class, 'index'])->name('administrators.index');
+        Route::delete('/administrators/{admin}', [AdminAdministratorController::class, 'destroy'])->name('administrators.destroy');
     });
 });
