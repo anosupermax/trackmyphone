@@ -2,11 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Mail\TrackingIdMail;
 use App\Models\DemoLocation;
 use App\Models\PhoneReport;
 use Database\Seeders\DemoLocationSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Tests\Concerns\CreatesPhoneReports;
 use Tests\TestCase;
 
@@ -24,6 +26,7 @@ class PhoneReportTest extends TestCase
     private function validPayload(array $overrides = []): array
     {
         return array_merge([
+            'customer_email' => 'buyer@example.com',
             'phone_number' => '08031234567',
             'imei' => '356789012345678',
             'demo_reference' => 'DEMO-POLICE-LAG-001',
@@ -33,6 +36,7 @@ class PhoneReportTest extends TestCase
     private function makeUnpaidReport(array $overrides = []): PhoneReport
     {
         return PhoneReport::create(array_merge([
+            'customer_email' => 'buyer@example.com',
             'phone_number' => '08031234567',
             'phone_brand' => 'Samsung',
             'phone_model' => 'Galaxy S24 Ultra',
@@ -50,6 +54,8 @@ class PhoneReportTest extends TestCase
             ->assertSee('Start Tracking')
             ->assertSee('Continue')
             ->assertSee('5,000')
+            ->assertSee('Email Address')
+            ->assertSee('We will email your tracking ID to this address once payment is confirmed.')
             ->assertDontSee('Theft details')
             ->assertDontSee('State Where the Phone Was Stolen')
             ->assertDontSee('City or Local Government Area')
@@ -68,12 +74,16 @@ class PhoneReportTest extends TestCase
 
     public function test_phone_number_report_can_be_submitted_without_brand_model_or_theft_details(): void
     {
-        $response = $this->post('/reports', $this->validPayload());
+        $response = $this->post('/reports', $this->validPayload([
+            'customer_email' => ' Buyer@Example.COM ',
+        ]));
 
         $report = PhoneReport::firstOrFail();
 
         $response->assertRedirect(route('reports.payment.show', ['token' => $report->access_token]));
 
+        $this->assertSame('buyer@example.com', $report->customer_email);
+        $this->assertSame('buyer@example.com', $report->notificationEmail());
         $this->assertSame(PhoneReport::METHOD_PHONE_NUMBER, $report->tracking_method);
         $this->assertNull($report->phone_brand);
         $this->assertNull($report->phone_model);
@@ -169,6 +179,7 @@ class PhoneReportTest extends TestCase
             ->assertSee('Paystack')
             ->assertSee('Phone number')
             ->assertSee('08031234567')
+            ->assertSee('buyer@example.com')
             ->assertSee('tracking ID will be generated after payment is confirmed');
     }
 
@@ -206,7 +217,7 @@ class PhoneReportTest extends TestCase
             return $request->url() === 'https://api.paystack.co/transaction/initialize'
                 && $request->method() === 'POST'
                 && $request->hasHeader('Authorization', 'Bearer sk_test_fake')
-                && $request['email'] === 'guest-'.$report->id.'@trackmyphone.ng'
+                && $request['email'] === 'buyer@example.com'
                 && (int) $request['amount'] === PhoneReport::TRACKING_FEE * 100
                 && $request['reference'] === $report->payment_reference
                 && $request['callback_url'] === route('reports.payment.callback', ['token' => $report->access_token])
@@ -216,6 +227,7 @@ class PhoneReportTest extends TestCase
 
     public function test_paystack_callback_verifies_payment_generates_a_tracking_id_and_starts_tracking(): void
     {
+        Mail::fake();
         config(['services.paystack.secret' => 'sk_test_fake', 'services.paystack.base_url' => 'https://api.paystack.co']);
 
         $report = $this->makeUnpaidReport(['payment_reference' => 'TMP-guest-testref']);
@@ -269,10 +281,17 @@ class PhoneReportTest extends TestCase
             ->assertSee('Galaxy S24 Ultra')
             ->assertSee($report->current_city)
             ->assertSee('Report details');
+
+        Mail::assertSent(TrackingIdMail::class, function (TrackingIdMail $mail) use ($report) {
+            return $mail->hasTo('buyer@example.com')
+                && $mail->report->is($report)
+                && str_contains($mail->render(), $report->tracking_id);
+        });
     }
 
     public function test_failed_paystack_verification_keeps_the_report_unpaid(): void
     {
+        Mail::fake();
         config(['services.paystack.secret' => 'sk_test_fake', 'services.paystack.base_url' => 'https://api.paystack.co']);
 
         $report = $this->makeUnpaidReport(['payment_reference' => 'TMP-guest-fail-ref']);
@@ -302,6 +321,7 @@ class PhoneReportTest extends TestCase
         $this->assertNull($report->tracking_id);
         $this->assertSame(PhoneReport::STATUS_PAUSED, $report->simulation_status);
         $this->assertDatabaseCount('location_history', 0);
+        Mail::assertNotSent(TrackingIdMail::class);
     }
 
     public function test_callback_rejects_a_reference_that_does_not_match_the_report(): void
@@ -392,10 +412,20 @@ class PhoneReportTest extends TestCase
     public function test_report_validation_rejects_invalid_input(): void
     {
         $this->post('/reports', $this->validPayload([
+            'customer_email' => 'not-an-email',
             'phone_number' => '12345',
             'imei' => 'abc123',
             'demo_reference' => '12345678901',
-        ]))->assertSessionHasErrors(['phone_number', 'imei', 'demo_reference']);
+        ]))->assertSessionHasErrors(['customer_email', 'phone_number', 'imei', 'demo_reference']);
+
+        $this->assertDatabaseCount('phone_reports', 0);
+    }
+
+    public function test_customer_email_is_required(): void
+    {
+        $this->post('/reports', $this->validPayload([
+            'customer_email' => '',
+        ]))->assertSessionHasErrors('customer_email');
 
         $this->assertDatabaseCount('phone_reports', 0);
     }

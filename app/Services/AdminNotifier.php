@@ -39,7 +39,7 @@ class AdminNotifier
                 ['label' => 'Amount', 'value' => $this->amount()],
                 ['label' => 'Paid at', 'value' => $report->paid_at?->format('j M Y, g:i A T') ?? $this->timestamp()],
             ]),
-            replyToEmail: $report->user?->email,
+            replyToEmail: $report->notificationEmail(),
             replyToName: $report->user?->full_name,
         );
     }
@@ -57,7 +57,7 @@ class AdminNotifier
                 ['label' => 'Reason', 'value' => $reason],
                 ['label' => 'Failed at', 'value' => $this->timestamp()],
             ]),
-            replyToEmail: $report->user?->email,
+            replyToEmail: $report->notificationEmail(),
             replyToName: $report->user?->full_name,
         );
     }
@@ -72,7 +72,7 @@ class AdminNotifier
 
         return array_merge([
             ['label' => 'Customer', 'value' => $this->customerName($report)],
-            ['label' => 'Customer email', 'value' => $user?->email ?? 'Guest checkout (no account)'],
+            ['label' => 'Customer email', 'value' => $report->notificationEmail() ?? 'Guest checkout (no account)'],
             ['label' => 'Customer phone', 'value' => (string) ($user?->phone ?: 'Not provided')],
             ['label' => 'Report', 'value' => $report->report_code.' — '.$report->device_summary],
             ['label' => 'Location', 'value' => $report->city.', '.$report->state],

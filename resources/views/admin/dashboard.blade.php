@@ -137,7 +137,7 @@
                                         </td>
                                         <td class="table-td">
                                             <span class="block font-bold text-navy-900">{{ $report->user?->full_name ?? 'Guest customer' }}</span>
-                                            <span class="block text-xs text-slate-400">{{ $report->user?->email ?? 'No account' }}</span>
+                                            <span class="block text-xs text-slate-400">{{ $report->user?->email ?? $report->notificationEmail() ?? 'No account' }}</span>
                                         </td>
                                         <td class="table-td">
                                             <span class="block font-semibold text-navy-900">{{ $report->device_summary }}</span>

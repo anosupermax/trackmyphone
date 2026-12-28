@@ -89,6 +89,13 @@
                         </div>
                     </div>
 
+                    <div>
+                        <label for="customer_email" class="label">Email Address <span class="text-rose-500">*</span></label>
+                        <input id="customer_email" name="customer_email" type="email" value="{{ old('customer_email') }}" required maxlength="255" autocomplete="email" placeholder="you@example.com" class="input @error('customer_email') input-error @enderror">
+                        <p class="field-hint">We will email your tracking ID to this address once payment is confirmed.</p>
+                        <x-field-error name="customer_email" />
+                    </div>
+
                     <div class="flex flex-col-reverse gap-3 border-t border-mist-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
                         <a href="{{ route('home') }}" class="btn-white">
                             @include('partials.icon', ['name' => 'arrow-left', 'class' => 'h-4 w-4'])

@@ -28,6 +28,7 @@ class PhoneReport extends Model
         'user_id',
         'access_token',
         'tracking_id',
+        'customer_email',
         'tracking_method',
         'phone_number',
         'phone_brand',
@@ -81,9 +82,20 @@ class PhoneReport extends Model
         return $trackingId;
     }
 
+    public function notificationEmail(): ?string
+    {
+        $email = $this->attributes['customer_email'] ?? null;
+
+        if (is_string($email) && $email !== '') {
+            return $email;
+        }
+
+        return $this->user?->email;
+    }
+
     public function getCustomerEmailAttribute(): string
     {
-        return $this->user?->email ?? 'guest-'.$this->id.'@trackmyphone.ng';
+        return $this->notificationEmail() ?? 'guest-'.$this->id.'@trackmyphone.ng';
     }
 
     public function user(): BelongsTo

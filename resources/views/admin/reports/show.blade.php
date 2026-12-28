@@ -210,7 +210,7 @@
                                 <span class="block font-mono text-xs text-slate-400">{{ $report->user->phone }}</span>
                             @else
                                 <span class="font-bold text-slate-500">Guest customer</span>
-                                <span class="block text-xs text-slate-400">No account created</span>
+                                <span class="block text-xs text-slate-400">{{ $report->notificationEmail() ?: 'No account created' }}</span>
                             @endif
                         </dd>
                     </div>

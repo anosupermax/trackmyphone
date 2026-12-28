@@ -31,7 +31,7 @@
                     </dl>
 
                     <p class="rounded-2xl border border-brand-100 bg-brand-50/60 px-4 py-3 text-xs leading-relaxed text-slate-600">
-                        Your unique tracking ID will be generated after payment is confirmed. Save it to check your phone's location anytime.
+                        Your unique tracking ID will be generated after payment is confirmed and emailed to {{ $report->notificationEmail() ?? 'your email address' }}. Save it to check your phone's location anytime.
                     </p>
 
                     <form method="POST" action="{{ route('reports.payment.pay', ['token' => $report->access_token]) }}" class="flex flex-col-reverse gap-3 border-t border-mist-100 pt-6 sm:flex-row sm:items-center sm:justify-between">

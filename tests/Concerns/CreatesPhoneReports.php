@@ -12,6 +12,7 @@ trait CreatesPhoneReports
     protected function makeReport(?User $user, array $overrides = [], string $status = PhoneReport::STATUS_ACTIVE): PhoneReport
     {
         $attributes = array_merge([
+            'customer_email' => 'buyer@example.com',
             'phone_number' => '08031234567',
             'phone_brand' => 'Samsung',
             'phone_model' => 'Galaxy S24 Ultra',

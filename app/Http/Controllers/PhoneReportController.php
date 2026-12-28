@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePhoneReportRequest;
+use App\Mail\TrackingIdMail;
 use App\Models\DemoLocation;
 use App\Models\PhoneReport;
 use App\Services\AdminNotifier;
@@ -12,10 +13,12 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use RuntimeException;
+use Throwable;
 
 class PhoneReportController extends Controller
 {
@@ -48,6 +51,7 @@ class PhoneReportController extends Controller
 
         $report = PhoneReport::create([
             'user_id' => $request->user()?->id,
+            'customer_email' => $data['customer_email'],
             'tracking_method' => $data['tracking_method'],
             'phone_number' => $data['phone_number'] ?? null,
             'phone_brand' => $data['phone_brand'] ?? null,
@@ -162,8 +166,26 @@ class PhoneReportController extends Controller
 
         $this->notifier->paymentSuccessful($report, $reference);
 
+        $recipient = $report->notificationEmail();
+        $emailed = false;
+
+        if ($recipient !== null) {
+            try {
+                Mail::to($recipient)->send(new TrackingIdMail($report));
+                $emailed = true;
+            } catch (Throwable $exception) {
+                report($exception);
+            }
+        }
+
+        $status = 'Payment confirmed. Your tracking ID is '.$report->tracking_id.'.';
+
+        $status .= $emailed
+            ? ' We sent it to '.$recipient.'.'
+            : ' Save it to check your phone location anytime.';
+
         return redirect()->route('track.show', $report->tracking_id)
-            ->with('status', 'Payment confirmed. Your tracking ID is '.$report->tracking_id.'. Save it to check your phone location anytime.');
+            ->with('status', $status);
     }
 
     public function show(string $trackingId): View

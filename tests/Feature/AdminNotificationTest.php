@@ -24,6 +24,7 @@ class AdminNotificationTest extends TestCase
     private function makeUnpaidReport(string $reference): PhoneReport
     {
         return PhoneReport::create([
+            'customer_email' => 'buyer@example.com',
             'phone_number' => '08031234567',
             'phone_brand' => 'Samsung',
             'phone_model' => 'Galaxy S24 Ultra',
@@ -77,14 +78,14 @@ class AdminNotificationTest extends TestCase
             return $mail->hasTo('anosupermax@gmail.com')
                 && $mail->envelope()->from->address === 'noreply@track-myphone.com'
                 && str_starts_with($mail->eventSubject, 'Payment successful — ₦5,000 from Guest customer')
-                && $mail->replyToEmail === null
-                && $this->detailValue($mail, 'Customer email') === 'Guest checkout (no account)'
+                && $mail->replyToEmail === 'buyer@example.com'
+                && $this->detailValue($mail, 'Customer email') === 'buyer@example.com'
                 && $this->detailValue($mail, 'Amount') === '₦5,000'
                 && $this->detailValue($mail, 'Payment reference') === 'TMP-1-success-ref'
                 && str_contains((string) $this->detailValue($mail, 'Report'), $report->report_code);
         });
 
-        Mail::assertSentCount(1);
+        Mail::assertSentCount(2);
     }
 
     public function test_failed_payment_callback_notifies_admin(): void

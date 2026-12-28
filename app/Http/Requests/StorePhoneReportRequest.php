@@ -20,6 +20,7 @@ class StorePhoneReportRequest extends FormRequest
 
         $this->merge([
             'tracking_method' => (string) $this->input('tracking_method') ?: PhoneReport::METHOD_PHONE_NUMBER,
+            'customer_email' => strtolower(trim((string) $this->input('customer_email'))),
             'phone_number' => $phoneNumber !== '' ? $phoneNumber : null,
             'imei' => $imei !== '' ? $imei : null,
             'phone_brand' => trim((string) $this->input('phone_brand')) ?: null,
@@ -32,6 +33,7 @@ class StorePhoneReportRequest extends FormRequest
     {
         return [
             'tracking_method' => ['required', 'string', Rule::in([PhoneReport::METHOD_PHONE_NUMBER, PhoneReport::METHOD_IMEI])],
+            'customer_email' => ['required', 'string', 'email:rfc', 'max:255'],
             'phone_number' => ['nullable', 'required_if:tracking_method,'.PhoneReport::METHOD_PHONE_NUMBER, 'string', 'max:20', 'regex:/^(?:\+?234|0)?[789][01]\d{8}$/'],
             'phone_brand' => [
                 'exclude_unless:tracking_method,'.PhoneReport::METHOD_IMEI,
@@ -55,6 +57,8 @@ class StorePhoneReportRequest extends FormRequest
     {
         return [
             'tracking_method.in' => 'Choose whether to track by phone number or IMEI.',
+            'customer_email.required' => 'Enter the email address where we should send your tracking ID.',
+            'customer_email.email' => 'Enter a valid email address, e.g. name@example.com.',
             'phone_number.required_if' => 'Enter the phone number to track this phone, or choose IMEI instead.',
             'phone_number.regex' => 'Enter a valid Nigerian phone number, e.g. 08031234567 or +2348031234567.',
             'imei.required_if' => 'Enter the IMEI number to track this phone, or choose Phone number instead.',
