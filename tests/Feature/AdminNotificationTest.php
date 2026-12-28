@@ -75,7 +75,7 @@ class AdminNotificationTest extends TestCase
 
         Mail::assertSent(AdminNotificationMail::class, function (AdminNotificationMail $mail) use ($report) {
             return $mail->hasTo('anosupermax@gmail.com')
-                && $mail->envelope()->from->address === 'support@track-myphone.com'
+                && $mail->envelope()->from->address === 'noreply@track-myphone.com'
                 && str_starts_with($mail->eventSubject, 'Payment successful — ₦5,000 from Guest customer')
                 && $mail->replyToEmail === null
                 && $this->detailValue($mail, 'Customer email') === 'Guest checkout (no account)'
@@ -115,7 +115,7 @@ class AdminNotificationTest extends TestCase
 
         Mail::assertSent(AdminNotificationMail::class, function (AdminNotificationMail $mail) {
             return $mail->hasTo('anosupermax@gmail.com')
-                && $mail->envelope()->from->address === 'support@track-myphone.com'
+                && $mail->envelope()->from->address === 'noreply@track-myphone.com'
                 && str_starts_with($mail->eventSubject, 'Payment failed — Guest customer')
                 && $this->detailValue($mail, 'Reason') === 'Payment verification failed: Payment was not successful.'
                 && $this->detailValue($mail, 'Payment reference') === 'TMP-2-failed-ref';
@@ -145,7 +145,7 @@ class AdminNotificationTest extends TestCase
 
         Mail::assertSent(AdminNotificationMail::class, function (AdminNotificationMail $mail) {
             return $mail->hasTo('anosupermax@gmail.com')
-                && $mail->envelope()->from->address === 'support@track-myphone.com'
+                && $mail->envelope()->from->address === 'noreply@track-myphone.com'
                 && str_starts_with($mail->eventSubject, 'Payment failed — Guest customer')
                 && $this->detailValue($mail, 'Reason') === 'Could not start payment: Paystack could not start the payment: Invalid key';
         });

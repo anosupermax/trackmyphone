@@ -33,8 +33,14 @@ class AdminNotificationMail extends Mailable
             $replyTo[] = new Address($this->replyToEmail, (string) ($this->replyToName ?? ''));
         }
 
+        $fromAddress = (string) config('mail.from.address');
+        $fromName = (string) config('mail.from.name');
+
         return new Envelope(
-            from: new Address((string) config('tracking.support_email'), (string) config('app.name')),
+            from: new Address(
+                $fromAddress !== '' ? $fromAddress : (string) config('tracking.support_email'),
+                $fromName !== '' ? $fromName : (string) config('app.name'),
+            ),
             replyTo: $replyTo,
             subject: $this->eventSubject,
         );
