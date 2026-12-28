@@ -2,7 +2,6 @@
 
 @section('title', 'Start Tracking')
 @section('header', 'Start Tracking')
-@section('subheader', 'Fill the form, pay ₦5,000, then receive your tracking ID')
 
 @section('content')
     <div class="grid gap-6 xl:grid-cols-12">

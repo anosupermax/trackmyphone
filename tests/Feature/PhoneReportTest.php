@@ -53,7 +53,7 @@ class PhoneReportTest extends TestCase
             ->assertOk()
             ->assertSee('Start Tracking')
             ->assertSee('Continue')
-            ->assertSee('5,000')
+            ->assertDontSee('Fill the form, pay ₦5,000, then receive your tracking ID')
             ->assertSee('Email Address')
             ->assertSee('We will email your tracking ID to this address once payment is confirmed.')
             ->assertDontSee('Theft details')
