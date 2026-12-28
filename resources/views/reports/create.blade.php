@@ -19,7 +19,6 @@
                                 <p class="text-xs text-slate-500">Choose how you want to track the phone.</p>
                             </div>
                         </div>
-                        <span class="rounded-full bg-brand-50 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-brand-700 ring-1 ring-brand-100">No account needed</span>
                     </div>
                 </div>
 
