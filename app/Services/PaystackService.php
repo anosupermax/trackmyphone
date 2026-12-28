@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\PhoneReport;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -11,18 +12,22 @@ class PaystackService
 {
     public function initialize(PhoneReport $report, string $reference, string $callbackUrl): string
     {
-        $response = $this->client()->post('/transaction/initialize', [
-            'email' => $report->customer_email,
-            'amount' => $this->amountInKobo(),
-            'reference' => $reference,
-            'callback_url' => $callbackUrl,
-            'currency' => 'NGN',
-            'metadata' => [
-                'report_id' => $report->id,
-                'report_code' => $report->report_code,
-                'user_id' => $report->user_id,
-            ],
-        ]);
+        try {
+            $response = $this->client()->post('/transaction/initialize', [
+                'email' => $report->customer_email,
+                'amount' => $this->amountInKobo(),
+                'reference' => $reference,
+                'callback_url' => $callbackUrl,
+                'currency' => 'NGN',
+                'metadata' => [
+                    'report_id' => $report->id,
+                    'report_code' => $report->report_code,
+                    'user_id' => $report->user_id,
+                ],
+            ]);
+        } catch (ConnectionException $exception) {
+            throw new RuntimeException('Could not reach Paystack: '.$exception->getMessage(), 0, $exception);
+        }
 
         $authorizationUrl = $response->json('data.authorization_url');
 
@@ -35,7 +40,11 @@ class PaystackService
 
     public function verify(string $reference, PhoneReport $report): array
     {
-        $response = $this->client()->get('/transaction/verify/'.rawurlencode($reference));
+        try {
+            $response = $this->client()->get('/transaction/verify/'.rawurlencode($reference));
+        } catch (ConnectionException $exception) {
+            throw new RuntimeException('Could not reach Paystack: '.$exception->getMessage(), 0, $exception);
+        }
 
         $data = $response->json('data');
 
@@ -79,7 +88,7 @@ class PaystackService
 
     private function client(): PendingRequest
     {
-        $secret = (string) config('services.paystack.secret');
+        $secret = trim((string) config('services.paystack.secret'));
 
         if ($secret === '') {
             throw new RuntimeException('Paystack secret key is not configured.');

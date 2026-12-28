@@ -3,3 +3,5 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/trackmyp/public_html
     - /bin/echo "Repository is deployed directly in ${DEPLOYPATH}"
+    - cd ${DEPLOYPATH} && php artisan optimize:clear
+    - cd ${DEPLOYPATH} && php artisan migrate --force

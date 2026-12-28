@@ -6,6 +6,7 @@ use App\Mail\AdminNotificationMail;
 use App\Models\PhoneReport;
 use Database\Seeders\DemoLocationSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
@@ -152,5 +153,31 @@ class AdminNotificationTest extends TestCase
         });
 
         Mail::assertSentCount(1);
+    }
+
+    public function test_paystack_connection_failure_shows_a_friendly_error_and_notifies_admin(): void
+    {
+        Mail::fake();
+        config(['services.paystack.secret' => 'sk_test_fake', 'services.paystack.base_url' => 'https://api.paystack.co']);
+
+        $report = $this->makeUnpaidReport('TMP-4-init-ref');
+
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://api.paystack.co/transaction/initialize' => function () {
+                throw new ConnectionException('cURL error 28: Operation timed out');
+            },
+        ]);
+
+        $this->post(route('reports.payment.pay', ['token' => $report->access_token]))
+            ->assertRedirect(route('reports.payment.show', ['token' => $report->access_token]))
+            ->assertSessionHas('error', 'Unable to start the payment right now. Please try again.');
+
+        Mail::assertSent(AdminNotificationMail::class, function (AdminNotificationMail $mail) {
+            return $mail->hasTo('anosupermax@gmail.com')
+                && str_contains((string) $this->detailValue($mail, 'Reason'), 'Could not start payment: Could not reach Paystack:');
+        });
+
+        $this->assertSame('TMP-4-init-ref', $report->refresh()->payment_reference);
     }
 }
