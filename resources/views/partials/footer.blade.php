@@ -37,7 +37,7 @@
                     </li>
                     <li class="flex items-center gap-3">
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5 text-brand-300">@include('partials.icon', ['name' => 'database', 'class' => 'h-4 w-4'])</span>
-                        <span><span class="font-bold text-white">Saved history</span><br><span class="text-xs text-slate-400">Every sample update is stored</span></span>
+                        <span><span class="font-bold text-white">Saved history</span><br><span class="text-xs text-slate-400">Every update is stored</span></span>
                     </li>
                 </ul>
             </div>

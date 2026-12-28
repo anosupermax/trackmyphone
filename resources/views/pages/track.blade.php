@@ -13,7 +13,7 @@
                             <div class="relative overflow-hidden rounded-[1.15rem]">
                                 <div id="home-map" class="h-[340px] w-full sm:h-[440px]" role="img" aria-label="Illustrative map of Nigeria showing a route between several cities"></div>
                                 <div class="pointer-events-none absolute left-3 top-3 z-[700] flex flex-col items-start gap-2">
-                                    <span class="demo-badge shadow-lg">@include('partials.icon', ['name' => 'exclamation-triangle', 'class' => 'h-3 w-3']) Sample</span>
+                                    <span class="demo-badge shadow-lg">@include('partials.icon', ['name' => 'exclamation-triangle', 'class' => 'h-3 w-3']) Tracking</span>
                                 </div>
                             </div>
                         </div>
@@ -35,7 +35,7 @@
                     </span>
                     <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl">Track Your Report</h1>
                     <p class="mt-5 text-base leading-relaxed text-slate-600">
-                        Enter your tracking ID to open your tracking page: the phone details, an interactive Nigerian map, the current sample location, sample GPS coordinates, the last update time, a live countdown to the next sample move, and the full location history.
+                        Enter your tracking ID to open your tracking page: the phone details, an interactive Nigerian map, the current location, GPS coordinates, the last update time, a live countdown to the next update, and the full location history.
                     </p>
 
                     <form method="GET" action="{{ route('track') }}" class="card mt-7 p-5 sm:p-6">
@@ -62,7 +62,7 @@
                     <ul class="mt-7 space-y-3.5 text-sm text-slate-600">
                         <li class="flex items-start gap-3">
                             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'check', 'class' => 'h-3.5 w-3.5'])</span>
-                            <span><span class="font-bold text-navy-900">Interactive map.</span> Pan, zoom and click markers to inspect each sample location.</span>
+                            <span><span class="font-bold text-navy-900">Interactive map.</span> Pan, zoom and click markers to inspect each location.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'check', 'class' => 'h-3.5 w-3.5'])</span>
@@ -70,7 +70,7 @@
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'check', 'class' => 'h-3.5 w-3.5'])</span>
-                            <span><span class="font-bold text-navy-900">Always labelled.</span> The SAMPLE status and notices appear everywhere a sample location is shown.</span>
+                            <span><span class="font-bold text-navy-900">Always labelled.</span> Tracking status and timestamps appear with every location.</span>
                         </li>
                     </ul>
 

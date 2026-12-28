@@ -79,7 +79,7 @@
         @include('partials.icon', ['name' => 'exclamation-triangle', 'class' => 'mt-0.5 h-5 w-5 shrink-0 text-amber-600'])
         <div class="leading-relaxed">
             <p class="font-extrabold uppercase tracking-wide">Sample location data &mdash; sample only</p>
-            <p class="mt-1">Every point below comes from predefined locations in {{ $report->state }}. None of it comes from a real device, network or GPS signal.</p>
+            <p class="mt-1">Every point below comes from locations in {{ $report->state }}. None of it comes from a real device, network or GPS signal.</p>
         </div>
     </div>
 

@@ -39,7 +39,7 @@
                     </span>
                     <span class="inline-flex items-center gap-2">
                         @include('partials.icon', ['name' => 'shield-check', 'class' => 'h-4 w-4 text-brand-300'])
-                        Clearly labelled sample data
+                        Clearly labelled demo data
                     </span>
                 </div>
             </div>
@@ -67,13 +67,13 @@
                                             <span class="flex h-5 w-5 items-center justify-center rounded-lg bg-brand-500 text-white">@include('partials.icon', ['name' => 'map-pin', 'class' => 'h-3 w-3'])</span>
                                             TRACK MY PHONE
                                         </span>
-                                        <span class="rounded-full bg-amber-300/15 px-2 py-0.5 text-[7px] font-extrabold uppercase tracking-[0.12em] text-amber-200">Sample</span>
+                                        <span class="rounded-full bg-amber-300/15 px-2 py-0.5 text-[7px] font-extrabold uppercase tracking-[0.12em] text-amber-200">Demo</span>
                                     </div>
                                 </div>
 
                                 <div class="relative mx-4 mt-3 flex-1 overflow-hidden rounded-2xl border border-white/10 bg-[#0b2f59]" style="background-image: linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 26px 26px;">
                                     <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(8,123,255,0.45),transparent_60%)]"></div>
-                                    <span class="absolute left-3 top-3 rounded-full bg-navy-950/70 px-2 py-0.5 text-[7px] font-extrabold uppercase tracking-[0.12em] text-brand-200">Sample map</span>
+                                    <span class="absolute left-3 top-3 rounded-full bg-navy-950/70 px-2 py-0.5 text-[7px] font-extrabold uppercase tracking-[0.12em] text-brand-200">Tracking map</span>
                                     <span class="absolute right-3 top-3 flex items-center gap-1 text-[7px] font-bold text-white/70">@include('partials.icon', ['name' => 'crosshair', 'class' => 'h-2.5 w-2.5']) Locating</span>
 
                                     <div class="radar-ring" style="width: 70px; height: 70px;"></div>
@@ -100,9 +100,9 @@
                                         <span class="text-[8px] font-semibold text-slate-400">Update #4</span>
                                     </div>
                                     <p class="mt-2 text-sm font-extrabold text-white">Ikeja, Lagos</p>
-                                    <p class="text-[10px] font-medium text-brand-200">Sample coordinates &middot; 6.6018&deg; N, 3.3515&deg; E</p>
+                                    <p class="text-[10px] font-medium text-brand-200">Coordinates &middot; 6.6018&deg; N, 3.3515&deg; E</p>
                                     <div class="mt-3 flex items-center justify-between text-[9px] text-slate-400">
-                                        <span>Next sample update</span>
+                                        <span>Next update</span>
                                         <span class="font-bold text-white">29:42</span>
                                     </div>
                                     <div class="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/10">
@@ -116,7 +116,7 @@
                             <div class="flex items-center gap-2.5">
                                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-500/20 text-brand-300">@include('partials.icon', ['name' => 'map-pin', 'class' => 'h-4 w-4'])</span>
                                 <div class="min-w-0">
-                                    <p class="text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-300">Sample location</p>
+                                    <p class="text-[10px] font-extrabold uppercase tracking-[0.12em] text-brand-300">Current location</p>
                                     <p class="truncate text-xs font-bold text-white">Kano, Kano State</p>
                                 </div>
                             </div>
@@ -128,7 +128,7 @@
                                 <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'clock', 'class' => 'h-4 w-4'])</span>
                                 <div>
                                     <p class="text-[10px] font-extrabold uppercase tracking-[0.12em] text-slate-400">Auto-updating</p>
-                                    <p class="text-xs font-bold text-navy-900">Next sample move in 29:42</p>
+                                    <p class="text-xs font-bold text-navy-900">Next move in 29:42</p>
                                 </div>
                             </div>
                             <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-mist-100">
@@ -185,7 +185,7 @@
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'map-pin', 'class' => 'h-5 w-5'])</span>
                 <div>
                     <p class="text-2xl font-extrabold tracking-tight text-navy-900">{{ $locationCount }}</p>
-                    <p class="text-xs font-semibold text-slate-500">Predefined locations</p>
+                    <p class="text-xs font-semibold text-slate-500">Locations</p>
                 </div>
             </div>
             <div class="flex items-start gap-3.5">
@@ -199,7 +199,7 @@
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-amber-600">@include('partials.icon', ['name' => 'exclamation-triangle', 'class' => 'h-5 w-5'])</span>
                 <div>
                     <p class="text-2xl font-extrabold tracking-tight text-navy-900">100%</p>
-                    <p class="text-xs font-semibold text-slate-500">Clearly labelled sample data</p>
+                    <p class="text-xs font-semibold text-slate-500">Clearly labelled demo data</p>
                 </div>
             </div>
         </div>
@@ -239,21 +239,21 @@
                             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'document-text', 'class' => 'h-6 w-6'])</span>
                             <div>
                                 <h3 class="text-base font-extrabold text-navy-900">1. Report in minutes</h3>
-                                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Tell us the phone number, brand, model, the state and city where it was stolen, and the date. An IMEI or police report reference is optional.</p>
+                                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Choose to track by phone number, or by IMEI with the phone brand and model. Pay the &#8358;5,000 fee and your unique tracking ID is generated after payment, with a random state and location picked for your tracking pin.</p>
                             </div>
                         </div>
                         <div class="card flex items-start gap-4 p-5 transition hover:-translate-y-0.5 sm:p-6">
                             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'signal', 'class' => 'h-6 w-6'])</span>
                             <div>
-                                <h3 class="text-base font-extrabold text-navy-900">2. Watch the sample route</h3>
-                                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">A clearly labelled SAMPLE ROUTE shows a predefined location within your selected state, with coordinates, a marker on the map and a countdown to the next move.</p>
+                                <h3 class="text-base font-extrabold text-navy-900">2. Watch the route</h3>
+                                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Once payment is confirmed, your tracking page opens a clearly labelled route, with a pinned location, coordinates and a countdown to the next update.</p>
                             </div>
                         </div>
                         <div class="card flex items-start gap-4 p-5 transition hover:-translate-y-0.5 sm:p-6">
                             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'clock', 'class' => 'h-6 w-6'])</span>
                             <div>
                                 <h3 class="text-base font-extrabold text-navy-900">3. Review the saved history</h3>
-                                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Each sample update is stored against your report, so you can look back at every previous location and see the route on the map.</p>
+                                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Each tracking update is saved against your report, so you can revisit every previous location and see the route on the map using your tracking ID.</p>
                             </div>
                         </div>
                     </div>
@@ -274,7 +274,7 @@
                     </span>
                     <h2 class="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">See the instant tracking demo for yourself</h2>
                     <p class="mt-4 text-base leading-relaxed text-slate-300">
-                        No account needed. Enter your phone details, complete the &#8358;5,000 payment and receive a tracking ID to follow the sample route across Nigeria &mdash; always clearly labelled as sample data.
+                        No account needed. Enter your phone details, complete the &#8358;5,000 payment and receive a tracking ID to follow the route across Nigeria.
                     </p>
                     <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                         <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">Start tracking @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])</a>

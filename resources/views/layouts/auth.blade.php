@@ -31,7 +31,7 @@
                 <ul class="mt-8 space-y-3.5 text-sm text-slate-200">
                     <li class="flex items-start gap-3">
                         <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-500/20 text-brand-300">@include('partials.icon', ['name' => 'check', 'class' => 'h-3.5 w-3.5'])</span>
-                        <span><span class="font-bold text-white">36 states + FCT</span> covered by predefined locations</span>
+                        <span><span class="font-bold text-white">36 states + FCT</span> covered by locations</span>
                     </li>
                     <li class="flex items-start gap-3">
                         <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-500/20 text-brand-300">@include('partials.icon', ['name' => 'check', 'class' => 'h-3.5 w-3.5'])</span>

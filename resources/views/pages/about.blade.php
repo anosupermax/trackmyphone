@@ -14,7 +14,7 @@
             </span>
             <h1 class="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">About Track My Phone</h1>
             <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Track My Phone is an instant phone-tracking demo platform built for Nigeria. Enter the details of a phone, complete a secure payment, and follow a tracking dashboard on an interactive map across all {{ $stateCount }} states and the Federal Capital Territory.
+                Track My Phone is an instant phone-tracking demo platform built for Nigeria. Choose to track by phone number or IMEI, complete a secure payment, and receive a tracking ID to follow the interactive map across all {{ $stateCount }} states and the Federal Capital Territory.
             </p>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">
@@ -39,7 +39,7 @@
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'map-pin', 'class' => 'h-5 w-5'])</span>
                 <div>
                     <p class="text-2xl font-extrabold tracking-tight text-navy-900">{{ $locationCount }}</p>
-                    <p class="text-xs font-semibold text-slate-500">Predefined locations</p>
+                    <p class="text-xs font-semibold text-slate-500">Locations</p>
                 </div>
             </div>
             <div class="flex items-start gap-3.5">
@@ -68,7 +68,7 @@
                         Our mission
                     </span>
                     <h2 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl">
-                        Making sample phone tracking simple, clear and private.
+                        Making phone tracking simple, clear and private.
                     </h2>
                 </div>
                 <div class="space-y-4 text-base leading-relaxed text-slate-600 lg:col-span-7">
@@ -76,7 +76,7 @@
                         Track My Phone gives you one place to enter your phone details, pay for a tracking session and follow every location update on a clear, interactive map of Nigeria.
                     </p>
                     <p>
-                        Every report receives a unique tracking ID once your payment is confirmed. Use that ID to open your tracking page at any time. Tracking begins with a location inside the state you selected and continues to add new locations every {{ $intervalMinutes }} minutes from the server, so updates keep arriving even when your browser is closed.
+                        Every report receives a unique tracking ID once your payment is confirmed. Use that ID to open your tracking page at any time. Tracking begins with a randomly selected state and location, and continues to add new locations every {{ $intervalMinutes }} minutes from the server, so updates keep arriving even when your browser is closed.
                     </p>
                     <p>
                         The platform is designed to be straightforward: short forms, honest status labels and no technical knowledge required.
@@ -100,7 +100,7 @@
                 <div class="card p-6">
                     <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'document-text', 'class' => 'h-6 w-6'])</span>
                     <h3 class="mt-5 text-lg font-extrabold tracking-tight text-navy-900">1. Enter phone details</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Tell us the phone number, brand, model, the state and city where the phone was stolen, and the date. An IMEI number and a short description are optional.</p>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Choose to track by phone number, or by IMEI with the phone brand and model. Pay the &#8358;5,000 fee and your unique tracking ID is generated after payment, with a random state and location picked for your tracking pin.</p>
                 </div>
                 <div class="card p-6">
                     <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'lock-closed', 'class' => 'h-6 w-6'])</span>

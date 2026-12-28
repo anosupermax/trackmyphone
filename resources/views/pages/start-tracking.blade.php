@@ -15,7 +15,7 @@
                 </span>
                 <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Start Tracking</h1>
                 <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300">
-                    Give us the essential details about the phone and where it was stolen. Choose to track using either the phone number or the IMEI — whichever you prefer. No account is needed: fill the short form, complete the ₦5,000 payment, and a unique tracking ID will be generated for you.
+                    Choose to track by phone number, or by IMEI with the phone brand and model. No account is needed: fill the short form, complete the ₦5,000 payment, and a unique tracking ID will be generated for you.
                 </p>
 
                 <div class="mt-8 grid gap-3 sm:grid-cols-2">
@@ -83,11 +83,11 @@
                             <div class="flex items-center gap-3">
                                 <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-white">@include('partials.icon', ['name' => 'signal', 'class' => 'h-4 w-4'])</span>
                                 <div>
-                                    <p class="text-xs font-extrabold text-white">Tracking starts instantly</p>
-                                    <p class="text-[11px] text-slate-400">Tracking begins in Lagos</p>
+                                    <p class="text-xs font-extrabold text-white">Tracking starts after payment</p>
+                                    <p class="text-[11px] text-slate-400">A random state and location are selected</p>
                                 </div>
                             </div>
-                            <span class="rounded-full bg-amber-300/15 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-amber-200">Sample</span>
+                            <span class="rounded-full bg-amber-300/15 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.12em] text-amber-200">Tracking</span>
                         </div>
                     </div>
                 </div>
