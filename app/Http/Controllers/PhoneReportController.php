@@ -62,7 +62,7 @@ class PhoneReportController extends Controller
         ]);
 
         return redirect()->route('reports.payment.show', ['token' => $report->access_token])
-            ->with('status', 'Your details have been saved. Pay ₦25,000 to continue tracking.');
+            ->with('status', 'Your details have been saved. Pay ₦5,000 to continue tracking.');
     }
 
     public function payment(string $token): View|RedirectResponse

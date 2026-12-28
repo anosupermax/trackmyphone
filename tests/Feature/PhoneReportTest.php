@@ -49,7 +49,7 @@ class PhoneReportTest extends TestCase
             ->assertOk()
             ->assertSee('Start Tracking')
             ->assertSee('Continue')
-            ->assertSee('25,000')
+            ->assertSee('5,000')
             ->assertDontSee('Theft details')
             ->assertDontSee('State Where the Phone Was Stolen')
             ->assertDontSee('City or Local Government Area')
@@ -165,9 +165,8 @@ class PhoneReportTest extends TestCase
 
         $this->get(route('reports.payment.show', ['token' => $report->access_token]))
             ->assertOk()
-            ->assertSee('Pay ₦25,000 to continue tracking')
-            ->assertSee('Paystack')
-            ->assertSee('tracking ID');
+            ->assertSee('Pay ₦5,000 to continue tracking')
+            ->assertSee('Paystack');
     }
 
     public function test_pay_redirects_to_paystack_checkout(): void

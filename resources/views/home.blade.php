@@ -274,7 +274,7 @@
                     </span>
                     <h2 class="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">See the instant tracking demo for yourself</h2>
                     <p class="mt-4 text-base leading-relaxed text-slate-300">
-                        No account needed. Enter your phone details, complete the &#8358;25,000 payment and receive a tracking ID to follow the sample route across Nigeria &mdash; always clearly labelled as sample data.
+                        No account needed. Enter your phone details, complete the &#8358;5,000 payment and receive a tracking ID to follow the sample route across Nigeria &mdash; always clearly labelled as sample data.
                     </p>
                     <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                         <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">Start tracking @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])</a>

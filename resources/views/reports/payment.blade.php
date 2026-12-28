@@ -2,7 +2,7 @@
 
 @section('title', 'Complete Payment')
 @section('header', 'Complete Payment')
-@section('subheader', 'Pay ₦25,000 to continue tracking')
+@section('subheader', 'Pay ₦5,000 to continue tracking')
 
 @section('content')
     <div class="grid gap-6 xl:grid-cols-12">
@@ -28,20 +28,7 @@
                             <dt class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Phone</dt>
                             <dd class="mt-1 text-sm font-bold text-navy-900">{{ $report->device_summary }}</dd>
                         </div>
-                        <div class="rounded-2xl border border-mist-100 bg-mist-50/60 p-4">
-                            <dt class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Location</dt>
-                            <dd class="mt-1 text-sm font-bold text-navy-900">{{ $report->city }}, {{ $report->state }}</dd>
-                        </div>
-                        <div class="rounded-2xl border border-mist-100 bg-mist-50/60 p-4">
-                            <dt class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Amount due</dt>
-                            <dd class="mt-1 text-sm font-extrabold text-navy-900">₦{{ number_format($fee) }}</dd>
-                        </div>
                     </dl>
-
-                    <div class="flex items-start gap-3 rounded-2xl border border-brand-100 bg-brand-50/60 p-4 text-xs leading-relaxed text-slate-600">
-                        @include('partials.icon', ['name' => 'information-circle', 'class' => 'mt-0.5 h-4 w-4 shrink-0 text-brand-600'])
-                        <p>You will be redirected to Paystack's secure checkout to complete the payment. Your unique tracking ID is generated immediately after payment is confirmed, together with the first sample location. Locations are updated every {{ (int) config('tracking.update_interval_minutes', 30) }} minutes.</p>
-                    </div>
 
                     <form method="POST" action="{{ route('reports.payment.pay', ['token' => $report->access_token]) }}" class="flex flex-col-reverse gap-3 border-t border-mist-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
                         @csrf

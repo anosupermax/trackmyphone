@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Start Tracking — Track My Phone')
-@section('meta_description', 'Enter your phone details, complete the ₦25,000 payment and start tracking on an interactive map of Nigeria.')
+@section('meta_description', 'Enter your phone details, complete the ₦5,000 payment and start tracking on an interactive map of Nigeria.')
 
 @section('content')
     <section class="relative overflow-hidden bg-navy-950 bg-grid-light py-20 text-white lg:py-28">
@@ -15,7 +15,7 @@
                 </span>
                 <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Start Tracking</h1>
                 <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300">
-                    Give us the essential details about the phone and where it was stolen. Choose to track using either the phone number or the IMEI — whichever you prefer. No account is needed: fill the short form, complete the ₦25,000 payment, and a unique tracking ID will be generated for you.
+                    Give us the essential details about the phone and where it was stolen. Choose to track using either the phone number or the IMEI — whichever you prefer. No account is needed: fill the short form, complete the ₦5,000 payment, and a unique tracking ID will be generated for you.
                 </p>
 
                 <div class="mt-8 grid gap-3 sm:grid-cols-2">

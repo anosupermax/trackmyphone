@@ -76,10 +76,10 @@ class AdminNotificationTest extends TestCase
         Mail::assertSent(AdminNotificationMail::class, function (AdminNotificationMail $mail) use ($report) {
             return $mail->hasTo('anosupermax@gmail.com')
                 && $mail->envelope()->from->address === 'support@track-myphone.com'
-                && str_starts_with($mail->eventSubject, 'Payment successful — ₦25,000 from Guest customer')
+                && str_starts_with($mail->eventSubject, 'Payment successful — ₦5,000 from Guest customer')
                 && $mail->replyToEmail === null
                 && $this->detailValue($mail, 'Customer email') === 'Guest checkout (no account)'
-                && $this->detailValue($mail, 'Amount') === '₦25,000'
+                && $this->detailValue($mail, 'Amount') === '₦5,000'
                 && $this->detailValue($mail, 'Payment reference') === 'TMP-1-success-ref'
                 && str_contains((string) $this->detailValue($mail, 'Report'), $report->report_code);
         });

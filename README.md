@@ -76,7 +76,7 @@ PAYSTACK_PUBLIC_KEY=pk_test_490358dd29fb9371de1b69218e241fd0ec17394a
 PAYSTACK_SECRET_KEY=sk_test_3f6291db932cd4192b4714900fa0c74212950e84
 ```
 
-The tracking fee is ₦25,000. After the form is submitted, the user is sent to Paystack's hosted checkout; the payment is verified server-side with the secret key before tracking starts. Replace the Paystack test keys above with live keys for production and keep `APP_URL` set to a publicly reachable URL so Paystack can redirect back to `/reports/{report}/payment/callback`.
+The tracking fee is ₦5,000. After the form is submitted, the user is sent to Paystack's hosted checkout; the payment is verified server-side with the secret key before tracking starts. Replace the Paystack test keys above with live keys for production and keep `APP_URL` set to a publicly reachable URL so Paystack can redirect back to `/reports/{report}/payment/callback`.
 
 Create the database and seed it:
 
