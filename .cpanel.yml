@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/trackmyp/public_html
+    - /bin/echo "Repository is deployed directly in ${DEPLOYPATH}"
