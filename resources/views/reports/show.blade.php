@@ -1,8 +1,8 @@
-@extends('layouts.dashboard')
+@extends('layouts.flow')
 
-@section('title', $report->report_code.' — Tracking')
+@section('title', $report->tracking_id.' — Tracking')
 
-@section('header', 'Tracking '.$report->report_code)
+@section('header', 'Tracking '.$report->tracking_id)
 @section('subheader', $report->phone_brand.' '.$report->phone_model.' · reported '.$report->created_at?->format('j M Y'))
 
 @section('content')
@@ -31,18 +31,30 @@
         ])->values();
     @endphp
 
+    {{-- Tracking ID banner --}}
+    <div class="mb-6 flex flex-col gap-4 rounded-2xl border border-brand-100 bg-brand-50/70 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div class="flex items-center gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500 text-white">@include('partials.icon', ['name' => 'identification', 'class' => 'h-5 w-5'])</span>
+            <div>
+                <p class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-brand-700">Your tracking ID</p>
+                <p class="font-mono text-lg font-extrabold tracking-wide text-navy-900">{{ $report->tracking_id }}</p>
+            </div>
+        </div>
+        <p class="max-w-sm text-xs leading-relaxed text-slate-600">Save this ID. Enter it on the Track page at any time to reopen this report, see the details and follow the latest location.</p>
+    </div>
+
     {{-- Header actions --}}
     <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div class="flex flex-wrap items-center gap-2.5">
-            <a href="{{ route('reports.index') }}" class="btn-white btn-sm">
+            <a href="{{ route('track') }}" class="btn-white btn-sm">
                 @include('partials.icon', ['name' => 'arrow-left', 'class' => 'h-4 w-4'])
-                My Reports
+                Track another ID
             </a>
             <x-status-badge :status="$report->simulation_status" />
         </div>
 
         @unless ($isCompleted)
-            <form method="POST" action="{{ route('reports.complete', $report) }}" data-confirm="Mark this report as recovered? Tracking will be completed and stop updating.">
+            <form method="POST" action="{{ route('reports.complete', $report->tracking_id) }}" data-confirm="Mark this report as recovered? Tracking will be completed and stop updating.">
                 @csrf
                 @method('PATCH')
                 <button type="submit" class="btn-success btn-sm">
@@ -89,7 +101,7 @@
                     data-current-number="{{ $currentNumber }}"
                     data-current-history-id="{{ $latestHistoryId }}"
                     @if ($isActive)
-                        data-tracking-url="{{ route('reports.tracking-data', $report) }}"
+                        data-tracking-url="{{ route('reports.tracking-data', $report->tracking_id) }}"
                     @endif
                     role="application"
                     aria-label="Map showing the location in {{ $report->state }}, Nigeria"
@@ -151,7 +163,7 @@
 
                 @unless ($isCompleted)
                     <div class="border-t border-mist-100 bg-mist-50/60 px-5 py-4">
-                        <form method="POST" action="{{ route('reports.complete', $report) }}" data-confirm="Mark this report as recovered? Tracking will be completed and stop updating.">
+                        <form method="POST" action="{{ route('reports.complete', $report->tracking_id) }}" data-confirm="Mark this report as recovered? Tracking will be completed and stop updating.">
                             @csrf
                             @method('PATCH')
                             <button type="submit" class="btn-success w-full">
@@ -233,10 +245,14 @@
                         @include('partials.icon', ['name' => 'document-text', 'class' => 'h-5 w-5 text-brand-600'])
                         Report details
                     </h2>
-                    <p class="mt-0.5 font-mono text-xs font-bold text-slate-400">{{ $report->report_code }}</p>
+                    <p class="mt-0.5 font-mono text-xs font-bold text-slate-400">{{ $report->tracking_id }}</p>
                 </div>
 
                 <dl class="divide-y divide-mist-100 px-5 text-sm">
+                    <div class="flex items-start justify-between gap-4 py-3.5">
+                        <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">Tracking ID</dt>
+                        <dd class="text-right font-mono text-xs font-bold text-navy-900">{{ $report->tracking_id }}</dd>
+                    </div>
                     <div class="flex items-start justify-between gap-4 py-3.5">
                         <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">Phone</dt>
                         <dd class="text-right font-bold text-navy-900">{{ $report->phone_brand }} {{ $report->phone_model }}</dd>

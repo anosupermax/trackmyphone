@@ -80,11 +80,14 @@
                                 <tr class="transition hover:bg-mist-50/60">
                                     <td class="table-td">
                                         <a href="{{ route('admin.reports.show', $report) }}" class="font-mono text-xs font-bold text-brand-600 hover:text-brand-700">{{ $report->report_code }}</a>
+                                        @if ($report->tracking_id)
+                                            <span class="mt-0.5 block font-mono text-[11px] font-bold text-navy-900">{{ $report->tracking_id }}</span>
+                                        @endif
                                         <span class="mt-0.5 block text-xs text-slate-400">{{ $report->created_at?->format('j M Y, g:i A') }}</span>
                                     </td>
                                     <td class="table-td">
-                                        <span class="block font-bold text-navy-900">{{ $report->user?->full_name ?? 'Deleted user' }}</span>
-                                        <span class="block text-xs text-slate-400">{{ $report->user?->email }}</span>
+                                        <span class="block font-bold text-navy-900">{{ $report->user?->full_name ?? 'Guest customer' }}</span>
+                                        <span class="block text-xs text-slate-400">{{ $report->user?->email ?? 'No account' }}</span>
                                     </td>
                                     <td class="table-td">
                                         <span class="block font-semibold text-navy-900">{{ $report->phone_brand }} {{ $report->phone_model }}</span>

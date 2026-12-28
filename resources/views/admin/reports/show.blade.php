@@ -2,7 +2,7 @@
 
 @section('title', 'Report '.$report->report_code)
 @section('header', 'Report '.$report->report_code)
-@section('subheader', $report->phone_brand.' '.$report->phone_model.' · '.$report->user?->full_name)
+@section('subheader', $report->phone_brand.' '.$report->phone_model.' · '.($report->user?->full_name ?? 'Guest customer'))
 
 @section('content')
     @php
@@ -198,6 +198,10 @@
 
                 <dl class="divide-y divide-mist-100 px-5 text-sm">
                     <div class="flex items-start justify-between gap-4 py-3.5">
+                        <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">Tracking ID</dt>
+                        <dd class="text-right font-mono text-xs font-bold text-navy-900">{{ $report->tracking_id ?: 'Not generated yet' }}</dd>
+                    </div>
+                    <div class="flex items-start justify-between gap-4 py-3.5">
                         <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">User</dt>
                         <dd class="text-right">
                             @if ($report->user)
@@ -205,7 +209,8 @@
                                 <span class="block text-xs text-slate-400">{{ $report->user->email }}</span>
                                 <span class="block font-mono text-xs text-slate-400">{{ $report->user->phone }}</span>
                             @else
-                                <span class="font-bold text-slate-500">Deleted user</span>
+                                <span class="font-bold text-slate-500">Guest customer</span>
+                                <span class="block text-xs text-slate-400">No account created</span>
                             @endif
                         </dd>
                     </div>

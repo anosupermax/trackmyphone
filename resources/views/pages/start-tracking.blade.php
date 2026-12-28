@@ -15,7 +15,7 @@
                 </span>
                 <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Start Tracking</h1>
                 <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300">
-                    Give us the essential details about the phone and where it was stolen. Choose to track using either the phone number or the IMEI — whichever you prefer. The form is short, validated and saved privately to your account. Once you complete the ₦25,000 payment, tracking begins.
+                    Give us the essential details about the phone and where it was stolen. Choose to track using either the phone number or the IMEI — whichever you prefer. No account is needed: fill the short form, complete the ₦25,000 payment, and a unique tracking ID will be generated for you.
                 </p>
 
                 <div class="mt-8 grid gap-3 sm:grid-cols-2">
@@ -42,18 +42,11 @@
                 </div>
 
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                    @auth
-                        <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">
-                            Start Tracking
-                            @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])
-                        </a>
-                    @else
-                        <a href="{{ route('register') }}" class="btn-primary btn-lg">
-                            Create an account to start
-                            @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])
-                        </a>
-                        <a href="{{ route('login') }}" class="btn-outline-light btn-lg">Log in</a>
-                    @endauth
+                    <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">
+                        Start Tracking
+                        @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])
+                    </a>
+                    <a href="{{ route('track') }}" class="btn-outline-light btn-lg">Track with a tracking ID</a>
                 </div>
             </div>
 

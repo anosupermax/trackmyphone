@@ -88,7 +88,8 @@
                                             <span class="block font-bold text-navy-900">{{ $point->phoneReport->user->full_name }}</span>
                                             <span class="block text-xs text-slate-400">{{ $point->phoneReport->user->email }}</span>
                                         @else
-                                            <span class="text-xs text-slate-400">&mdash;</span>
+                                            <span class="block text-xs font-semibold text-slate-500">Guest customer</span>
+                                            <span class="block text-xs text-slate-400">{{ $point->phoneReport?->tracking_id }}</span>
                                         @endif
                                     </td>
                                     <td class="table-td">

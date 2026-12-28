@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class PhoneReport extends Model
 {
@@ -25,6 +26,8 @@ class PhoneReport extends Model
 
     protected $fillable = [
         'user_id',
+        'access_token',
+        'tracking_id',
         'tracking_method',
         'phone_number',
         'phone_brand',
@@ -58,6 +61,29 @@ class PhoneReport extends Model
             'completed_at' => 'datetime',
             'paid_at' => 'datetime',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        static::creating(function (self $report) {
+            if (blank($report->access_token)) {
+                $report->access_token = Str::random(48);
+            }
+        });
+    }
+
+    public static function generateTrackingId(): string
+    {
+        do {
+            $trackingId = 'TMP-'.strtoupper(Str::random(10));
+        } while (self::query()->where('tracking_id', $trackingId)->exists());
+
+        return $trackingId;
+    }
+
+    public function getCustomerEmailAttribute(): string
+    {
+        return $this->user?->email ?? 'guest-'.$this->id.'@trackmyphone.ng';
     }
 
     public function user(): BelongsTo

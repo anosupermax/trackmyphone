@@ -136,8 +136,8 @@
                                             <span class="mt-0.5 block text-xs text-slate-400">{{ $report->created_at?->diffForHumans() }}</span>
                                         </td>
                                         <td class="table-td">
-                                            <span class="block font-bold text-navy-900">{{ $report->user?->full_name ?? 'Deleted user' }}</span>
-                                            <span class="block text-xs text-slate-400">{{ $report->user?->email }}</span>
+                                            <span class="block font-bold text-navy-900">{{ $report->user?->full_name ?? 'Guest customer' }}</span>
+                                            <span class="block text-xs text-slate-400">{{ $report->user?->email ?? 'No account' }}</span>
                                         </td>
                                         <td class="table-td">
                                             <span class="block font-semibold text-navy-900">{{ $report->phone_brand }} {{ $report->phone_model }}</span>

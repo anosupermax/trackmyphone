@@ -1,8 +1,8 @@
-@extends('layouts.dashboard')
+@extends('layouts.flow')
 
 @section('title', 'Start Tracking')
 @section('header', 'Start Tracking')
-@section('subheader', 'Fill the form, then pay ₦25,000 to continue tracking')
+@section('subheader', 'Fill the form, pay ₦25,000, then receive your tracking ID')
 
 @section('content')
     <div class="grid gap-6 xl:grid-cols-12">
@@ -10,15 +10,18 @@
             <form method="POST" action="{{ route('reports.store') }}" class="card overflow-hidden" novalidate>
                 @csrf
 
-                <div class="border-b border-mist-100 px-5 py-5 sm:px-7">
-                    <div class="flex items-center gap-3">
-                        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'phone', 'class' => 'h-5 w-5'])</span>
-                        <div>
-                            <h2 class="text-base font-extrabold tracking-tight text-navy-900">Phone details</h2>
-                            <p class="text-xs text-slate-500">Choose how you want to track it, then tell us about the phone.</p>
+                    <div class="border-b border-mist-100 px-5 py-5 sm:px-7">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'phone', 'class' => 'h-5 w-5'])</span>
+                                <div>
+                                    <h2 class="text-base font-extrabold tracking-tight text-navy-900">Phone details</h2>
+                                    <p class="text-xs text-slate-500">Choose how you want to track it, then tell us about the phone.</p>
+                                </div>
+                            </div>
+                            <span class="rounded-full bg-brand-50 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-brand-700 ring-1 ring-brand-100">No account needed</span>
                         </div>
                     </div>
-                </div>
 
                 <div class="space-y-5 px-5 py-6 sm:px-7">
                     @php
@@ -135,7 +138,7 @@
                     </div>
 
                     <div class="flex flex-col-reverse gap-3 border-t border-mist-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                        <a href="{{ route('dashboard') }}" class="btn-white">
+                        <a href="{{ route('home') }}" class="btn-white">
                             @include('partials.icon', ['name' => 'arrow-left', 'class' => 'h-4 w-4'])
                             Cancel
                         </a>

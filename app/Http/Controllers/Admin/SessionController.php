@@ -34,7 +34,8 @@ class SessionController extends Controller
                         $inner->orWhere('id', $reportId);
                     }
 
-                    $inner->orWhere('phone_brand', 'like', "%{$search}%")
+                    $inner->orWhere('tracking_id', 'like', "%{$search}%")
+                        ->orWhere('phone_brand', 'like', "%{$search}%")
                         ->orWhere('phone_model', 'like', "%{$search}%")
                         ->orWhere('current_city', 'like', "%{$search}%")
                         ->orWhereHas('user', function (Builder $userQuery) use ($search) {

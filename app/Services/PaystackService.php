@@ -12,7 +12,7 @@ class PaystackService
     public function initialize(PhoneReport $report, string $reference, string $callbackUrl): string
     {
         $response = $this->client()->post('/transaction/initialize', [
-            'email' => $report->user->email,
+            'email' => $report->customer_email,
             'amount' => $this->amountInKobo(),
             'reference' => $reference,
             'callback_url' => $callbackUrl,

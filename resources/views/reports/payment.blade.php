@@ -1,4 +1,4 @@
-@extends('layouts.dashboard')
+@extends('layouts.flow')
 
 @section('title', 'Complete Payment')
 @section('header', 'Complete Payment')
@@ -21,7 +21,7 @@
                 <div class="space-y-5 px-5 py-6 sm:px-7">
                     <dl class="grid gap-4 sm:grid-cols-2">
                         <div class="rounded-2xl border border-mist-100 bg-mist-50/60 p-4">
-                            <dt class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Report ID</dt>
+                            <dt class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Report reference</dt>
                             <dd class="mt-1 text-sm font-bold text-navy-900">{{ $report->report_code }}</dd>
                         </div>
                         <div class="rounded-2xl border border-mist-100 bg-mist-50/60 p-4">
@@ -40,12 +40,12 @@
 
                     <div class="flex items-start gap-3 rounded-2xl border border-brand-100 bg-brand-50/60 p-4 text-xs leading-relaxed text-slate-600">
                         @include('partials.icon', ['name' => 'information-circle', 'class' => 'mt-0.5 h-4 w-4 shrink-0 text-brand-600'])
-                        <p>You will be redirected to Paystack's secure checkout to complete the payment. Tracking begins immediately after payment is confirmed and locations are updated every {{ (int) config('tracking.update_interval_minutes', 30) }} minutes.</p>
+                        <p>You will be redirected to Paystack's secure checkout to complete the payment. Your unique tracking ID is generated immediately after payment is confirmed, together with the first sample location. Locations are updated every {{ (int) config('tracking.update_interval_minutes', 30) }} minutes.</p>
                     </div>
 
-                    <form method="POST" action="{{ route('reports.payment.pay', $report) }}" class="flex flex-col-reverse gap-3 border-t border-mist-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
+                    <form method="POST" action="{{ route('reports.payment.pay', ['token' => $report->access_token]) }}" class="flex flex-col-reverse gap-3 border-t border-mist-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
                         @csrf
-                        <a href="{{ route('dashboard') }}" class="btn-white">
+                        <a href="{{ route('home') }}" class="btn-white">
                             @include('partials.icon', ['name' => 'arrow-left', 'class' => 'h-4 w-4'])
                             Cancel
                         </a>

@@ -115,7 +115,8 @@ class ReportController extends Controller
                 $inner->orWhere('id', $reportId);
             }
 
-            $inner->orWhere('phone_number', 'like', "%{$search}%")
+            $inner->orWhere('tracking_id', 'like', "%{$search}%")
+                ->orWhere('phone_number', 'like', "%{$search}%")
                 ->orWhere('phone_brand', 'like', "%{$search}%")
                 ->orWhere('phone_model', 'like', "%{$search}%")
                 ->orWhere('city', 'like', "%{$search}%")

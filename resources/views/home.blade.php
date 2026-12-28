@@ -19,20 +19,13 @@
                 </h1>
 
                 <div class="fade-up-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
-                    @auth
-                        <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">
-                            Track My Phone
-                            @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])
-                        </a>
-                        <a href="{{ route('reports.index') }}" class="btn-outline-light btn-lg">
-                            View my reports
-                        </a>
-                    @else
-                        <a href="{{ route('register') }}" class="btn-primary btn-lg">
-                            Start tracking
-                            @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])
-                        </a>
-                    @endauth
+                    <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">
+                        Start tracking
+                        @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])
+                    </a>
+                    <a href="{{ route('track') }}" class="btn-outline-light btn-lg">
+                        Track a report
+                    </a>
                 </div>
 
                 <div class="fade-up-delay-3 mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-semibold text-slate-300">
@@ -148,8 +141,38 @@
         </div>
     </section>
 
-    {{-- Stats strip --}}
+    {{-- Tracking ID lookup --}}
     <div class="relative z-10 mx-auto -mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="card p-6 sm:p-8">
+            <div class="grid items-center gap-6 lg:grid-cols-12">
+                <div class="lg:col-span-5">
+                    <span class="eyebrow-dark">
+                        @include('partials.icon', ['name' => 'search', 'class' => 'h-3.5 w-3.5'])
+                        Track your phone
+                    </span>
+                    <h2 class="mt-3 text-xl font-extrabold tracking-tight text-navy-900 sm:text-2xl">Enter your tracking ID</h2>
+                    <p class="mt-1.5 text-sm leading-relaxed text-slate-600">
+                        Already started tracking? Enter the tracking ID you received after payment to see the phone details and current location.
+                    </p>
+                </div>
+
+                <form method="GET" action="{{ route('track') }}" class="lg:col-span-7">
+                    <label for="home_tracking_id" class="label">Tracking ID</label>
+                    <div class="flex flex-col gap-3 sm:flex-row">
+                        <input id="home_tracking_id" name="tracking_id" type="text" value="{{ old('tracking_id') }}" required placeholder="e.g. TMP-AB12CD34EF" autocomplete="off" class="input font-mono uppercase tracking-wide sm:flex-1">
+                        <button type="submit" class="btn-primary btn-lg shrink-0">
+                            @include('partials.icon', ['name' => 'search', 'class' => 'h-5 w-5'])
+                            Track
+                        </button>
+                    </div>
+                    <p class="field-hint">Your tracking ID is generated and shown immediately after your payment is confirmed.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {{-- Stats strip --}}
+    <div class="relative z-10 mx-auto mt-6 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="card grid grid-cols-2 gap-6 p-6 sm:p-8 lg:grid-cols-4">
             <div class="flex items-start gap-3.5">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'globe', 'class' => 'h-5 w-5'])</span>
@@ -197,7 +220,7 @@
                     <ul class="mt-7 space-y-3 text-sm text-slate-600">
                         <li class="flex items-start gap-3">
                             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">@include('partials.icon', ['name' => 'check', 'class' => 'h-3.5 w-3.5'])</span>
-                            <span><span class="font-bold text-navy-900">Private by design.</span> Reports belong to your account and are visible only to you and site administrators.</span>
+                            <span><span class="font-bold text-navy-900">Private by design.</span> Every report gets a unique tracking ID that you use to open its details and location at any time.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">@include('partials.icon', ['name' => 'check', 'class' => 'h-3.5 w-3.5'])</span>
@@ -251,16 +274,11 @@
                     </span>
                     <h2 class="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">See the instant tracking demo for yourself</h2>
                     <p class="mt-4 text-base leading-relaxed text-slate-300">
-                        Create an account, enter sample phone details and watch the sample route unfold across Nigeria &mdash; always clearly labelled as sample data.
+                        No account needed. Enter your phone details, complete the &#8358;25,000 payment and receive a tracking ID to follow the sample route across Nigeria &mdash; always clearly labelled as sample data.
                     </p>
                     <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-                        @auth
-                            <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">Track My Phone @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])</a>
-                            <a href="{{ route('dashboard') }}" class="btn-outline-light btn-lg">Open my dashboard</a>
-                        @else
-                            <a href="{{ route('register') }}" class="btn-primary btn-lg">Create your account @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])</a>
-                            <a href="{{ route('login') }}" class="btn-outline-light btn-lg">Log in</a>
-                        @endauth
+                        <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">Start tracking @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])</a>
+                        <a href="{{ route('track') }}" class="btn-outline-light btn-lg">Track a report</a>
                     </div>
                 </div>
             </div>

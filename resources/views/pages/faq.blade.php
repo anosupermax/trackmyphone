@@ -53,16 +53,16 @@
                                     'a' => 'Yes. Every sample update is saved in the database against your report. The tracking page lists the full location history with city, state, sample coordinates and timestamps, and plots the points on the map so you can see how the sample route moved.',
                                 ],
                                 [
-                                    'q' => 'Who can see my reports?',
-                                    'a' => 'Only you and site administrators can view a report. Access is enforced on the server: each report belongs to the account that created it, and any attempt to open someone else\'s report is rejected. Phone numbers are masked in list views.',
+                                    'q' => 'Do I need an account to use Track My Phone?',
+                                    'a' => 'No. There is no registration or login. Fill the tracking form, complete the payment and you will be given a unique tracking ID. Enter that ID on the Track page to see your phone details and location at any time. Keep your tracking ID private because anyone with it can open your tracking page.',
                                 ],
                                 [
                                     'q' => 'Can I mark my phone as recovered?',
                                     'a' => 'Yes. From your tracking page you can mark a report as recovered, which completes the tracking session and stops further updates. Administrators can also pause, reactivate or complete tracking sessions, and can remove fraudulent or inappropriate reports.',
                                 ],
                                 [
-                                    'q' => 'Is my account and data secure?',
-                                    'a' => 'Passwords are hashed before storage, every form is protected with CSRF tokens, all input is validated, database queries use Laravel\'s parameterised query builder, sensitive routes are rate limited and authentication middleware protects private pages. Administrator access uses a separate account and login.',
+                                    'q' => 'Is my data secure?',
+                                    'a' => 'Every form is protected with CSRF tokens, all input is validated, database queries use Laravel\'s parameterised query builder and sensitive routes are rate limited. Payments are processed and verified by Paystack before tracking starts. Administrator access uses a separate account and login.',
                                 ],
                             ];
                         @endphp

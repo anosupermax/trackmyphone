@@ -10,7 +10,7 @@
                 <ul class="mt-4 space-y-2.5 text-sm">
                     <li><a href="{{ route('home') }}" class="transition hover:text-white">Home</a></li>
                     <li><a href="{{ route('about') }}" class="transition hover:text-white">About</a></li>
-                    <li><a href="{{ route('start-tracking') }}" class="transition hover:text-white">Start Tracking</a></li>
+                    <li><a href="{{ route('reports.create') }}" class="transition hover:text-white">Start Tracking</a></li>
                     <li><a href="{{ route('track') }}" class="transition hover:text-white">Track Your Report</a></li>
                     <li><a href="{{ route('faq') }}" class="transition hover:text-white">FAQ</a></li>
                     <li><a href="{{ route('contact') }}" class="transition hover:text-white">Contact</a></li>
@@ -18,19 +18,11 @@
             </div>
 
             <div class="lg:col-span-2">
-                <h3 class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">Account</h3>
+                <h3 class="text-xs font-extrabold uppercase tracking-[0.18em] text-slate-500">Quick Links</h3>
                 <ul class="mt-4 space-y-2.5 text-sm">
-                    @auth
-                        <li><a href="{{ route('dashboard') }}" class="transition hover:text-white">My Dashboard</a></li>
-                        <li><a href="{{ route('reports.create') }}" class="transition hover:text-white">Report a Phone</a></li>
-                        <li><a href="{{ route('reports.index') }}" class="transition hover:text-white">My Reports</a></li>
-                        <li><a href="{{ route('profile.edit') }}" class="transition hover:text-white">Profile</a></li>
-                    @else
-                        <li><a href="{{ route('login') }}" class="transition hover:text-white">Log in</a></li>
-                        <li><a href="{{ route('register') }}" class="transition hover:text-white">Create account</a></li>
-                        <li><a href="{{ route('password.request') }}" class="transition hover:text-white">Forgot password</a></li>
-                    @endauth
-                    <li><a href="{{ route('admin.login') }}" class="transition hover:text-white">Admin console</a></li>
+                    <li><a href="{{ route('reports.create') }}" class="transition hover:text-white">Start Tracking</a></li>
+                    <li><a href="{{ route('track') }}" class="transition hover:text-white">Find My Tracking ID</a></li>
+                    <li><a href="{{ route('faq') }}" class="transition hover:text-white">How it works</a></li>
                 </ul>
             </div>
 
@@ -53,12 +45,8 @@
             </div>
         </div>
 
-        <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-            <p>&copy; {{ date('Y') }} TRACK MY PHONE. Instant phone-tracking demo &mdash; not a real phone-tracking service.</p>
-            <p class="flex items-center gap-2">
-                @include('partials.icon', ['name' => 'shield-check', 'class' => 'h-4 w-4 text-brand-400'])
-                Built with Laravel, MySQL, Tailwind CSS &amp; Leaflet / OpenStreetMap
-            </p>
+        <div class="mt-12 border-t border-white/10 pt-6 text-xs text-slate-500">
+            <p>&copy; {{ date('Y') }} TRACK MY PHONE.</p>
         </div>
     </div>
 </footer>

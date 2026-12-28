@@ -5,12 +5,13 @@ namespace Tests\Concerns;
 use App\Models\PhoneReport;
 use App\Models\User;
 use App\Services\DemoTrackingService;
+use Illuminate\Support\Str;
 
 trait CreatesPhoneReports
 {
-    protected function makeReport(User $user, array $overrides = [], string $status = PhoneReport::STATUS_ACTIVE): PhoneReport
+    protected function makeReport(?User $user, array $overrides = [], string $status = PhoneReport::STATUS_ACTIVE): PhoneReport
     {
-        $report = $user->phoneReports()->create(array_merge([
+        $attributes = array_merge([
             'phone_number' => '08031234567',
             'phone_brand' => 'Samsung',
             'phone_model' => 'Galaxy S24 Ultra',
@@ -19,7 +20,12 @@ trait CreatesPhoneReports
             'stolen_at' => now()->subDay()->toDateString(),
             'simulation_status' => PhoneReport::STATUS_ACTIVE,
             'paid_at' => now(),
-        ], $overrides));
+            'tracking_id' => 'TMP-'.strtoupper(Str::random(10)),
+        ], $overrides);
+
+        $report = $user !== null
+            ? $user->phoneReports()->create($attributes)
+            : PhoneReport::create($attributes);
 
         app(DemoTrackingService::class)->start($report, now()->subHour());
 

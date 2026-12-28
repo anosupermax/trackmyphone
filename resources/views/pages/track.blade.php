@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Track a Report — Track My Phone')
-@section('meta_description', 'Open any report to view its interactive tracking map, current location, update time and full location history.')
+@section('meta_description', 'Enter your tracking ID to view your phone details, interactive tracking map, current location and full location history.')
 
 @section('content')
     <section class="bg-white py-20 lg:py-28">
@@ -35,8 +35,29 @@
                     </span>
                     <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-navy-900 sm:text-4xl">Track Your Report</h1>
                     <p class="mt-5 text-base leading-relaxed text-slate-600">
-                        Open any report to see its tracking interface: an interactive Nigerian map, the current sample location, sample GPS coordinates, the last update time, a live countdown to the next sample move, and the full location history.
+                        Enter your tracking ID to open your tracking page: the phone details, an interactive Nigerian map, the current sample location, sample GPS coordinates, the last update time, a live countdown to the next sample move, and the full location history.
                     </p>
+
+                    <form method="GET" action="{{ route('track') }}" class="card mt-7 p-5 sm:p-6">
+                        <label for="tracking_id" class="label">Tracking ID</label>
+                        <div class="flex flex-col gap-3 sm:flex-row">
+                            <input id="tracking_id" name="tracking_id" type="text" value="{{ $trackingId ?? '' }}" required placeholder="e.g. TMP-AB12CD34EF" autocomplete="off" class="input font-mono uppercase tracking-wide sm:flex-1">
+                            <button type="submit" class="btn-primary btn-lg shrink-0">
+                                @include('partials.icon', ['name' => 'search', 'class' => 'h-5 w-5'])
+                                Track
+                            </button>
+                        </div>
+                        @if (! empty($lookupError))
+                            <p class="mt-3 flex items-start gap-2 rounded-xl border border-rose-100 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700" role="alert">
+                                @include('partials.icon', ['name' => 'exclamation-circle', 'class' => 'mt-0.5 h-4 w-4 shrink-0'])
+                                <span>{{ $lookupError }}</span>
+                            </p>
+                        @endif
+                        <p class="field-hint">
+                            Your tracking ID is shown after a successful payment.
+                            <a href="{{ route('reports.create') }}" class="font-bold text-brand-600 hover:text-brand-700">Start tracking</a> if you don't have one yet.
+                        </p>
+                    </form>
 
                     <ul class="mt-7 space-y-3.5 text-sm text-slate-600">
                         <li class="flex items-start gap-3">
@@ -53,19 +74,11 @@
                         </li>
                     </ul>
 
-                    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                        @auth
-                            <a href="{{ route('reports.index') }}" class="btn-primary btn-lg">
-                                Go to My Reports
-                                @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])
-                            </a>
-                        @else
-                            <a href="{{ route('login') }}" class="btn-primary btn-lg">
-                                Log in to track your report
-                                @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])
-                            </a>
-                            <a href="{{ route('register') }}" class="btn-white btn-lg">Create account</a>
-                        @endauth
+                    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                        <a href="{{ route('reports.create') }}" class="btn-white btn-lg">
+                            Start Tracking
+                            @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])
+                        </a>
                     </div>
                 </div>
             </div>

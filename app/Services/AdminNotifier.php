@@ -72,7 +72,7 @@ class AdminNotifier
 
         return array_merge([
             ['label' => 'Customer', 'value' => $this->customerName($report)],
-            ['label' => 'Customer email', 'value' => $user?->email ?? 'Unknown'],
+            ['label' => 'Customer email', 'value' => $user?->email ?? 'Guest checkout (no account)'],
             ['label' => 'Customer phone', 'value' => (string) ($user?->phone ?: 'Not provided')],
             ['label' => 'Report', 'value' => $report->report_code.' — '.$report->phone_brand.' '.$report->phone_model],
             ['label' => 'Location', 'value' => $report->city.', '.$report->state],
@@ -82,7 +82,7 @@ class AdminNotifier
 
     private function customerName(PhoneReport $report): string
     {
-        return $report->user?->full_name ?: 'Unknown customer';
+        return $report->user?->full_name ?: 'Guest customer';
     }
 
     private function amount(): string

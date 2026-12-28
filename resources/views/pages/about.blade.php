@@ -17,7 +17,7 @@
                 Track My Phone is an instant phone-tracking demo platform built for Nigeria. Enter the details of a phone, complete a secure payment, and follow a tracking dashboard on an interactive map across all {{ $stateCount }} states and the Federal Capital Territory.
             </p>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="{{ route('start-tracking') }}" class="btn-primary btn-lg">
+                <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">
                     Start Tracking
                     @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])
                 </a>
@@ -76,7 +76,7 @@
                         Track My Phone gives you one place to enter your phone details, pay for a tracking session and follow every location update on a clear, interactive map of Nigeria.
                     </p>
                     <p>
-                        Every report is tied to your account and receives a unique report ID. Once your payment is confirmed, the tracking dashboard begins with a location inside the state you selected and continues to add new locations every {{ $intervalMinutes }} minutes from the server, so updates keep arriving even when your browser is closed.
+                        Every report receives a unique tracking ID once your payment is confirmed. Use that ID to open your tracking page at any time. Tracking begins with a location inside the state you selected and continues to add new locations every {{ $intervalMinutes }} minutes from the server, so updates keep arriving even when your browser is closed.
                     </p>
                     <p>
                         The platform is designed to be straightforward: short forms, honest status labels and no technical knowledge required.
@@ -130,7 +130,7 @@
                     <ul class="mt-7 space-y-3.5 text-sm text-slate-600">
                         <li class="flex items-start gap-3">
                             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">@include('partials.icon', ['name' => 'check', 'class' => 'h-3.5 w-3.5'])</span>
-                            <span><span class="font-bold text-navy-900">Private by design.</span> Reports belong to your account and are visible only to you and site administrators.</span>
+                            <span><span class="font-bold text-navy-900">Private by design.</span> Your report is accessible with its unique tracking ID and by site administrators only.</span>
                         </li>
                         <li class="flex items-start gap-3">
                             <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">@include('partials.icon', ['name' => 'check', 'class' => 'h-3.5 w-3.5'])</span>
@@ -152,14 +152,10 @@
                                 Ready to start?
                             </span>
                             <h3 class="mt-5 text-2xl font-extrabold tracking-tight sm:text-3xl">Start tracking your phone today</h3>
-                            <p class="mt-3 text-sm leading-relaxed text-slate-300">Create an account or log in, fill the short form and complete the &#8358;25,000 payment to open your tracking dashboard.</p>
+                            <p class="mt-3 text-sm leading-relaxed text-slate-300">No account needed. Fill the short form and complete the &#8358;25,000 payment to receive your tracking ID and open your tracking page.</p>
                             <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-                                @auth
-                                    <a href="{{ route('reports.create') }}" class="btn-primary">Start Tracking @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])</a>
-                                @else
-                                    <a href="{{ route('register') }}" class="btn-primary">Create your account @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])</a>
-                                    <a href="{{ route('login') }}" class="btn-outline-light">Log in</a>
-                                @endauth
+                                <a href="{{ route('reports.create') }}" class="btn-primary">Start Tracking @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])</a>
+                                <a href="{{ route('track') }}" class="btn-outline-light">Track with ID</a>
                             </div>
                         </div>
                     </div>

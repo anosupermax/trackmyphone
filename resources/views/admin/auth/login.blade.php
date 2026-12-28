@@ -60,7 +60,7 @@
                     @include('partials.icon', ['name' => 'arrow-left', 'class' => 'h-4 w-4'])
                     Back to website
                 </a>
-                <a href="{{ route('login') }}" class="font-bold text-slate-500 transition hover:text-brand-600">User login</a>
+                <a href="{{ route('track') }}" class="font-bold text-slate-500 transition hover:text-brand-600">Track a report</a>
             </div>
         </div>
 
