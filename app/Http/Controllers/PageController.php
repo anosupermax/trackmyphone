@@ -47,11 +47,6 @@ class PageController extends Controller
         ]);
     }
 
-    public function faq(): View
-    {
-        return view('pages.faq', $this->shared());
-    }
-
     private function shared(): array
     {
         return [

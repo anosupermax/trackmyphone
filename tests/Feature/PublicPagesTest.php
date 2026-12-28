@@ -39,7 +39,7 @@ class PublicPagesTest extends TestCase
         $this->get('/contact')->assertOk()->assertSee('Contact Us');
         $this->get('/start-tracking')->assertOk()->assertSee('Start Tracking');
         $this->get('/track')->assertOk()->assertSee('home-map-data')->assertSee('Track Your Report')->assertSee('Tracking ID');
-        $this->get('/faq')->assertOk()->assertSee('Frequently Asked Questions');
+        $this->get('/faq')->assertNotFound();
     }
 
     public function test_start_tracking_form_is_public(): void

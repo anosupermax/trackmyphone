@@ -5,7 +5,6 @@
         <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary navigation">
             <a href="{{ route('home') }}" class="nav-link">Home</a>
             <a href="{{ route('about') }}" class="nav-link">About</a>
-            <a href="{{ route('faq') }}" class="nav-link">FAQ</a>
             <a href="{{ route('contact') }}" class="nav-link">Contact</a>
         </nav>
 
@@ -25,7 +24,6 @@
         <nav class="mx-auto grid max-w-7xl gap-1 px-4 py-4 sm:px-6" aria-label="Mobile navigation">
             <a href="{{ route('home') }}" class="mobile-link">Home @include('partials.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4 text-slate-500'])</a>
             <a href="{{ route('about') }}" class="mobile-link">About @include('partials.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4 text-slate-500'])</a>
-            <a href="{{ route('faq') }}" class="mobile-link">FAQ @include('partials.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4 text-slate-500'])</a>
             <a href="{{ route('contact') }}" class="mobile-link">Contact @include('partials.icon', ['name' => 'chevron-right', 'class' => 'h-4 w-4 text-slate-500'])</a>
             <div class="mt-3 grid gap-2 border-t border-white/10 pt-4">
                 <a href="{{ route('reports.create') }}" class="btn-primary">Start tracking</a>

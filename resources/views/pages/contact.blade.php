@@ -44,7 +44,7 @@
 
             </div>
 
-            <div class="mt-10 grid gap-6 lg:grid-cols-2">
+            <div class="mt-10">
                 <div class="card p-6 sm:p-8">
                     <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-navy-900">
                         @include('partials.icon', ['name' => 'shield-check', 'class' => 'h-5 w-5 text-brand-600'])
@@ -53,20 +53,6 @@
                     <p class="mt-3 text-sm leading-relaxed text-slate-600">
                         Report the theft to the nearest police station and ask your network provider to block the device and SIM as soon as possible. Keep your report ID and payment reference ready if you contact support about a tracking session.
                     </p>
-                </div>
-
-                <div class="card p-6 sm:p-8">
-                    <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-navy-900">
-                        @include('partials.icon', ['name' => 'information-circle', 'class' => 'h-5 w-5 text-brand-600'])
-                        Common questions
-                    </h2>
-                    <p class="mt-3 text-sm leading-relaxed text-slate-600">
-                        Answers about payments, tracking updates, account privacy and marking a phone as recovered are covered in our frequently asked questions.
-                    </p>
-                    <a href="{{ route('faq') }}" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 transition hover:text-brand-700">
-                        Read the FAQ
-                        @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])
-                    </a>
                 </div>
             </div>
 

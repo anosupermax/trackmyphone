@@ -21,7 +21,6 @@ Route::post('/contact', [ContactController::class, 'store'])
     ->middleware('throttle:contact')
     ->name('contact.store');
 Route::get('/start-tracking', [PageController::class, 'startTracking'])->name('start-tracking');
-Route::get('/faq', [PageController::class, 'faq'])->name('faq');
 
 Route::get('/track', [PageController::class, 'track'])->name('track');
 Route::get('/track/{trackingId}', [PhoneReportController::class, 'show'])->name('track.show');

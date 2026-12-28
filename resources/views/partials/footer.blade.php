@@ -12,7 +12,6 @@
                     <li><a href="{{ route('about') }}" class="transition hover:text-white">About</a></li>
                     <li><a href="{{ route('reports.create') }}" class="transition hover:text-white">Start Tracking</a></li>
                     <li><a href="{{ route('track') }}" class="transition hover:text-white">Track Your Report</a></li>
-                    <li><a href="{{ route('faq') }}" class="transition hover:text-white">FAQ</a></li>
                     <li><a href="{{ route('contact') }}" class="transition hover:text-white">Contact</a></li>
                 </ul>
             </div>
@@ -22,7 +21,6 @@
                 <ul class="mt-4 space-y-2.5 text-sm">
                     <li><a href="{{ route('reports.create') }}" class="transition hover:text-white">Start Tracking</a></li>
                     <li><a href="{{ route('track') }}" class="transition hover:text-white">Find My Tracking ID</a></li>
-                    <li><a href="{{ route('faq') }}" class="transition hover:text-white">How it works</a></li>
                 </ul>
             </div>
 
