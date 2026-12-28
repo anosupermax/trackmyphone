@@ -25,14 +25,8 @@ class PhoneReportTest extends TestCase
     {
         return array_merge([
             'phone_number' => '08031234567',
-            'phone_brand' => 'Samsung',
-            'phone_model' => 'Galaxy S24 Ultra',
             'imei' => '356789012345678',
             'demo_reference' => 'DEMO-POLICE-LAG-001',
-            'state' => 'Lagos',
-            'city' => 'Ikeja',
-            'stolen_at' => now()->subDay()->toDateString(),
-            'description' => 'Stolen from a bus on my way home.',
         ], $overrides);
     }
 
@@ -56,7 +50,11 @@ class PhoneReportTest extends TestCase
             ->assertSee('Start Tracking')
             ->assertSee('Continue')
             ->assertSee('25,000')
-            ->assertSee('locations-by-state');
+            ->assertDontSee('Theft details')
+            ->assertDontSee('State Where the Phone Was Stolen')
+            ->assertDontSee('City or Local Government Area')
+            ->assertDontSee('Date the Phone Was Stolen')
+            ->assertDontSee('Additional Description');
     }
 
     public function test_report_create_page_offers_phone_number_or_imei_tracking(): void
@@ -68,11 +66,45 @@ class PhoneReportTest extends TestCase
             ->assertSee('IMEI');
     }
 
+    public function test_phone_number_report_can_be_submitted_without_brand_model_or_theft_details(): void
+    {
+        $response = $this->post('/reports', $this->validPayload());
+
+        $report = PhoneReport::firstOrFail();
+
+        $response->assertRedirect(route('reports.payment.show', ['token' => $report->access_token]));
+
+        $this->assertSame(PhoneReport::METHOD_PHONE_NUMBER, $report->tracking_method);
+        $this->assertNull($report->phone_brand);
+        $this->assertNull($report->phone_model);
+        $this->assertNull($report->description);
+        $this->assertSame(now()->toDateString(), $report->stolen_at->toDateString());
+        $this->assertNotNull($report->state);
+        $this->assertNotNull($report->city);
+        $this->assertTrue(DemoLocation::query()
+            ->where('state', $report->state)
+            ->where('city', $report->city)
+            ->where('is_active', true)
+            ->exists());
+    }
+
+    public function test_imei_tracking_requires_a_brand_and_model(): void
+    {
+        $this->post('/reports', $this->validPayload([
+            'tracking_method' => PhoneReport::METHOD_IMEI,
+            'phone_number' => '',
+        ]))->assertSessionHasErrors(['phone_brand', 'phone_model']);
+
+        $this->assertDatabaseCount('phone_reports', 0);
+    }
+
     public function test_report_can_be_submitted_for_tracking_by_imei_without_a_phone_number(): void
     {
         $response = $this->post('/reports', $this->validPayload([
             'tracking_method' => PhoneReport::METHOD_IMEI,
             'phone_number' => '',
+            'phone_brand' => 'Samsung',
+            'phone_model' => 'Galaxy S24 Ultra',
         ]));
 
         $report = PhoneReport::firstOrFail();
@@ -361,19 +393,17 @@ class PhoneReportTest extends TestCase
             'phone_number' => '12345',
             'imei' => 'abc123',
             'demo_reference' => '12345678901',
-            'state' => 'Atlantis',
-            'stolen_at' => now()->addDay()->toDateString(),
-        ]))->assertSessionHasErrors(['phone_number', 'imei', 'demo_reference', 'state', 'stolen_at']);
+        ]))->assertSessionHasErrors(['phone_number', 'imei', 'demo_reference']);
 
         $this->assertDatabaseCount('phone_reports', 0);
     }
 
-    public function test_reports_cannot_be_submitted_for_states_without_active_demo_locations(): void
+    public function test_reports_cannot_be_submitted_when_no_active_demo_locations_exist(): void
     {
-        DemoLocation::where('state', 'Lagos')->update(['is_active' => false]);
+        DemoLocation::query()->update(['is_active' => false]);
 
         $this->post('/reports', $this->validPayload())
-            ->assertSessionHasErrors('state');
+            ->assertSessionHasErrors('tracking_method');
 
         $this->assertDatabaseCount('phone_reports', 0);
     }

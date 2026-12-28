@@ -3,7 +3,7 @@
 @section('title', $report->tracking_id.' — Tracking')
 
 @section('header', 'Tracking '.$report->tracking_id)
-@section('subheader', $report->phone_brand.' '.$report->phone_model.' · reported '.$report->created_at?->format('j M Y'))
+@section('subheader', $report->device_summary.' · reported '.$report->created_at?->format('j M Y'))
 
 @section('content')
     @php
@@ -255,7 +255,7 @@
                     </div>
                     <div class="flex items-start justify-between gap-4 py-3.5">
                         <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">Phone</dt>
-                        <dd class="text-right font-bold text-navy-900">{{ $report->phone_brand }} {{ $report->phone_model }}</dd>
+                        <dd class="text-right font-bold text-navy-900">{{ $report->device_summary }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-4 py-3.5">
                         <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">Tracked by</dt>
@@ -274,7 +274,7 @@
                         <dd class="text-right text-xs font-bold text-navy-900">{{ $report->demo_reference ?: 'Not provided' }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-4 py-3.5">
-                        <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">Stolen in</dt>
+                        <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">Tracking region</dt>
                         <dd class="text-right text-xs font-bold text-navy-900">{{ $report->city }}, {{ $report->state }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-4 py-3.5">

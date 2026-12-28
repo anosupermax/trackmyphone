@@ -78,7 +78,7 @@
                                     <td class="table-td">
                                         @if ($point->phoneReport)
                                             <a href="{{ route('admin.reports.show', $point->phoneReport) }}" class="font-mono text-xs font-bold text-brand-600 hover:text-brand-700">{{ $point->phoneReport->report_code }}</a>
-                                            <span class="mt-0.5 block text-xs text-slate-500">{{ $point->phoneReport->phone_brand }} {{ $point->phoneReport->phone_model }}</span>
+                                            <span class="mt-0.5 block text-xs text-slate-500">{{ $point->phoneReport->device_summary }}</span>
                                         @else
                                             <span class="text-xs text-slate-400">Deleted report</span>
                                         @endif

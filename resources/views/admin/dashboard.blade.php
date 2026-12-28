@@ -140,7 +140,7 @@
                                             <span class="block text-xs text-slate-400">{{ $report->user?->email ?? 'No account' }}</span>
                                         </td>
                                         <td class="table-td">
-                                            <span class="block font-semibold text-navy-900">{{ $report->phone_brand }} {{ $report->phone_model }}</span>
+                                            <span class="block font-semibold text-navy-900">{{ $report->device_summary }}</span>
                                             <span class="block text-xs text-slate-400">{{ $report->location_history_count }} updates</span>
                                         </td>
                                         <td class="table-td">{{ $report->state }}</td>
@@ -217,7 +217,7 @@
                                         <p class="truncate text-xs text-slate-400">
                                             @if ($update->phoneReport)
                                                 <a href="{{ route('admin.reports.show', $update->phoneReport) }}" class="font-bold text-brand-600 hover:text-brand-700">{{ $update->phoneReport->report_code }}</a> &middot;
-                                                {{ $update->phoneReport->phone_brand }} {{ $update->phoneReport->phone_model }}
+                                                {{ $update->phoneReport->device_summary }}
                                             @else
                                                 Deleted report
                                             @endif

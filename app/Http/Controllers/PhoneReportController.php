@@ -26,17 +26,8 @@ class PhoneReportController extends Controller
 
     public function create(): View
     {
-        $locationsByState = DemoLocation::query()
-            ->active()
-            ->orderBy('city')
-            ->get(['state', 'city'])
-            ->groupBy('state')
-            ->map(fn ($items) => $items->pluck('city')->values());
-
         return view('reports.create', [
-            'states' => config('nigeria.states'),
             'brands' => config('tracking.phone_brands'),
-            'locationsByState' => $locationsByState,
         ]);
     }
 
@@ -44,13 +35,14 @@ class PhoneReportController extends Controller
     {
         $data = $request->validated();
 
-        try {
-            $this->tracking->pickLocation($data['state']);
-        } catch (RuntimeException $exception) {
-            report($exception);
+        $location = DemoLocation::query()
+            ->active()
+            ->inRandomOrder()
+            ->first();
 
+        if (! $location) {
             throw ValidationException::withMessages([
-                'state' => 'Tracking is not available in the selected state right now. Please choose another state.',
+                'tracking_method' => 'Tracking is not available right now. Please try again later.',
             ]);
         }
 
@@ -58,14 +50,14 @@ class PhoneReportController extends Controller
             'user_id' => $request->user()?->id,
             'tracking_method' => $data['tracking_method'],
             'phone_number' => $data['phone_number'] ?? null,
-            'phone_brand' => $data['phone_brand'],
-            'phone_model' => $data['phone_model'],
+            'phone_brand' => $data['phone_brand'] ?? null,
+            'phone_model' => $data['phone_model'] ?? null,
             'imei' => $data['imei'] ?? null,
             'demo_reference' => $data['demo_reference'] ?? null,
-            'state' => $data['state'],
-            'city' => $data['city'],
-            'stolen_at' => $data['stolen_at'],
-            'description' => $data['description'] ?? null,
+            'state' => $location->state,
+            'city' => $location->city,
+            'stolen_at' => now()->toDateString(),
+            'description' => null,
             'simulation_status' => PhoneReport::STATUS_PAUSED,
         ]);
 

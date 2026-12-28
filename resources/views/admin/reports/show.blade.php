@@ -2,7 +2,7 @@
 
 @section('title', 'Report '.$report->report_code)
 @section('header', 'Report '.$report->report_code)
-@section('subheader', $report->phone_brand.' '.$report->phone_model.' · '.($report->user?->full_name ?? 'Guest customer'))
+@section('subheader', $report->device_summary.' · '.($report->user?->full_name ?? 'Guest customer'))
 
 @section('content')
     @php
@@ -216,7 +216,7 @@
                     </div>
                     <div class="flex items-start justify-between gap-4 py-3.5">
                         <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">Phone</dt>
-                        <dd class="text-right font-bold text-navy-900">{{ $report->phone_brand }} {{ $report->phone_model }}</dd>
+                        <dd class="text-right font-bold text-navy-900">{{ $report->device_summary }}</dd>
                     </div>
                     <div class="flex items-start justify-between gap-4 py-3.5">
                         <dt class="text-xs font-bold uppercase tracking-wide text-slate-400">Tracked by</dt>

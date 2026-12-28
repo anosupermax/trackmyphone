@@ -26,7 +26,7 @@
                         </div>
                         <div class="rounded-2xl border border-mist-100 bg-mist-50/60 p-4">
                             <dt class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Phone</dt>
-                            <dd class="mt-1 text-sm font-bold text-navy-900">{{ $report->phone_brand }} {{ $report->phone_model }}</dd>
+                            <dd class="mt-1 text-sm font-bold text-navy-900">{{ $report->device_summary }}</dd>
                         </div>
                         <div class="rounded-2xl border border-mist-100 bg-mist-50/60 p-4">
                             <dt class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Location</dt>

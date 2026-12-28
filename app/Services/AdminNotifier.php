@@ -74,7 +74,7 @@ class AdminNotifier
             ['label' => 'Customer', 'value' => $this->customerName($report)],
             ['label' => 'Customer email', 'value' => $user?->email ?? 'Guest checkout (no account)'],
             ['label' => 'Customer phone', 'value' => (string) ($user?->phone ?: 'Not provided')],
-            ['label' => 'Report', 'value' => $report->report_code.' — '.$report->phone_brand.' '.$report->phone_model],
+            ['label' => 'Report', 'value' => $report->report_code.' — '.$report->device_summary],
             ['label' => 'Location', 'value' => $report->city.', '.$report->state],
             ['label' => 'Payment reference', 'value' => $reference ?: 'Not available'],
         ], $extra);

@@ -131,6 +131,13 @@ class PhoneReport extends Model
         return $this->tracksByImei() ? 'IMEI' : 'Phone number';
     }
 
+    public function getDeviceSummaryAttribute(): string
+    {
+        $summary = trim(($this->phone_brand ?? '').' '.($this->phone_model ?? ''));
+
+        return $summary !== '' ? $summary : $this->tracking_method_label;
+    }
+
     private function maskIdentifier(string $value): string
     {
         $value = preg_replace('/\s+/', '', $value) ?? '';

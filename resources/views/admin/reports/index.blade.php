@@ -90,7 +90,7 @@
                                         <span class="block text-xs text-slate-400">{{ $report->user?->email ?? 'No account' }}</span>
                                     </td>
                                     <td class="table-td">
-                                        <span class="block font-semibold text-navy-900">{{ $report->phone_brand }} {{ $report->phone_model }}</span>
+                                        <span class="block font-semibold text-navy-900">{{ $report->device_summary }}</span>
                                         <span class="block font-mono text-xs text-slate-400">{{ $report->tracking_method_label }}: {{ $report->masked_identifier }}</span>
                                     </td>
                                     <td class="table-td">

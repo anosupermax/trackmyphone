@@ -91,7 +91,7 @@
                                         <span class="block text-xs text-slate-400">{{ $session->user?->email ?? 'No account' }}</span>
                                     </td>
                                     <td class="table-td">
-                                        <span class="block font-semibold text-navy-900">{{ $session->phone_brand }} {{ $session->phone_model }}</span>
+                                        <span class="block font-semibold text-navy-900">{{ $session->device_summary }}</span>
                                         <span class="block font-mono text-xs text-slate-400">{{ $session->masked_phone }}</span>
                                     </td>
                                     <td class="table-td">
