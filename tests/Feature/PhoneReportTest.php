@@ -166,7 +166,10 @@ class PhoneReportTest extends TestCase
         $this->get(route('reports.payment.show', ['token' => $report->access_token]))
             ->assertOk()
             ->assertSee('Pay ₦5,000 to continue tracking')
-            ->assertSee('Paystack');
+            ->assertSee('Paystack')
+            ->assertSee('Phone number')
+            ->assertSee('08031234567')
+            ->assertSee('tracking ID will be generated after payment is confirmed');
     }
 
     public function test_pay_redirects_to_paystack_checkout(): void

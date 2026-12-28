@@ -25,10 +25,14 @@
                             <dd class="mt-1 text-sm font-bold text-navy-900">{{ $report->report_code }}</dd>
                         </div>
                         <div class="rounded-2xl border border-mist-100 bg-mist-50/60 p-4">
-                            <dt class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">Phone</dt>
-                            <dd class="mt-1 text-sm font-bold text-navy-900">{{ $report->device_summary }}</dd>
+                            <dt class="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">{{ $report->tracksByImei() ? 'IMEI' : 'Phone number' }}</dt>
+                            <dd class="mt-1 text-sm font-bold text-navy-900">{{ $report->tracksByImei() ? $report->imei : $report->phone_number }}</dd>
                         </div>
                     </dl>
+
+                    <p class="rounded-2xl border border-brand-100 bg-brand-50/60 px-4 py-3 text-xs leading-relaxed text-slate-600">
+                        Your unique tracking ID will be generated after payment is confirmed. Save it to check your phone's location anytime.
+                    </p>
 
                     <form method="POST" action="{{ route('reports.payment.pay', ['token' => $report->access_token]) }}" class="flex flex-col-reverse gap-3 border-t border-mist-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
                         @csrf
