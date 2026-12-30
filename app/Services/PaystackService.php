@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\PhoneReport;
+use App\Models\TrackingPurchase;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
@@ -10,19 +11,17 @@ use RuntimeException;
 
 class PaystackService
 {
-    public function initialize(PhoneReport $report, string $reference, string $callbackUrl): string
+    public function initialize(TrackingPurchase $purchase, string $reference, string $callbackUrl): string
     {
         try {
             $response = $this->client()->post('/transaction/initialize', [
-                'email' => $report->customer_email,
+                'email' => $purchase->email,
                 'amount' => $this->amountInKobo(),
                 'reference' => $reference,
                 'callback_url' => $callbackUrl,
                 'currency' => 'NGN',
                 'metadata' => [
-                    'report_id' => $report->id,
-                    'report_code' => $report->report_code,
-                    'user_id' => $report->user_id,
+                    'tracking_purchase_id' => $purchase->id,
                 ],
             ]);
         } catch (ConnectionException $exception) {
@@ -38,7 +37,7 @@ class PaystackService
         return $authorizationUrl;
     }
 
-    public function verify(string $reference, PhoneReport $report): array
+    public function verify(string $reference, TrackingPurchase $purchase): array
     {
         try {
             $response = $this->client()->get('/transaction/verify/'.rawurlencode($reference));
@@ -74,8 +73,8 @@ class PaystackService
             $metadata = json_decode($metadata, true);
         }
 
-        if (is_array($metadata) && isset($metadata['report_id']) && (int) $metadata['report_id'] !== (int) $report->id) {
-            throw new RuntimeException('Payment metadata does not match this report.');
+        if (is_array($metadata) && isset($metadata['tracking_purchase_id']) && (int) $metadata['tracking_purchase_id'] !== (int) $purchase->id) {
+            throw new RuntimeException('Payment metadata does not match this purchase.');
         }
 
         return $data;

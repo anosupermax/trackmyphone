@@ -14,7 +14,7 @@
             </span>
             <h1 class="mt-5 max-w-3xl text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl">About Track My Phone</h1>
             <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Track My Phone is an instant phone-tracking demo platform built for Nigeria. Choose to track by phone number or IMEI, complete a secure payment, and receive a tracking ID to follow the interactive map across all {{ $stateCount }} states and the Federal Capital Territory.
+                Track My Phone is an instant phone-tracking demo platform built for Nigeria. Purchase a tracking ID with Paystack, fill in the phone details form, and follow the interactive map across all {{ $stateCount }} states and the Federal Capital Territory.
             </p>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">
@@ -76,7 +76,7 @@
                         Track My Phone gives you one place to enter your phone details, pay for a tracking session and follow every location update on a clear, interactive map of Nigeria.
                     </p>
                     <p>
-                        Every report receives a unique tracking ID once your payment is confirmed. Use that ID to open your tracking page at any time. Tracking begins with a randomly selected state and location, and continues to add new locations every {{ $intervalMinutes }} minutes from the server, so updates keep arriving even when your browser is closed.
+                        Every payment generates a unique tracking ID that is emailed to you and used to unlock the phone details form. After you submit the form, tracking begins with a randomly selected state and location, and continues to add new locations every {{ $intervalMinutes }} minutes from the server, so updates keep arriving even when your browser is closed.
                     </p>
                     <p>
                         The platform is designed to be straightforward: short forms, honest status labels and no technical knowledge required.
@@ -98,14 +98,14 @@
 
             <div class="mt-12 grid gap-6 lg:grid-cols-3">
                 <div class="card p-6">
-                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'document-text', 'class' => 'h-6 w-6'])</span>
-                    <h3 class="mt-5 text-lg font-extrabold tracking-tight text-navy-900">1. Enter phone details</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Choose to track by phone number, or by IMEI with the phone brand and model. Pay the &#8358;5,000 fee and your unique tracking ID is generated after payment, with a random state and location picked for your tracking pin.</p>
+                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'lock-closed', 'class' => 'h-6 w-6'])</span>
+                    <h3 class="mt-5 text-lg font-extrabold tracking-tight text-navy-900">1. Purchase your tracking ID</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Enter your email and pay the one-time &#8358;5,000 fee through Paystack's secure checkout. Your unique tracking ID is generated and emailed to you once payment is confirmed.</p>
                 </div>
                 <div class="card p-6">
-                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'lock-closed', 'class' => 'h-6 w-6'])</span>
-                    <h3 class="mt-5 text-lg font-extrabold tracking-tight text-navy-900">2. Pay securely with Paystack</h3>
-                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Continue to a payment page and complete the one-time &#8358;5,000 tracking fee through Paystack's secure checkout. Tracking starts as soon as payment is confirmed.</p>
+                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'document-text', 'class' => 'h-6 w-6'])</span>
+                    <h3 class="mt-5 text-lg font-extrabold tracking-tight text-navy-900">2. Enter phone details</h3>
+                    <p class="mt-2 text-sm leading-relaxed text-slate-600">Enter your tracking ID on the Start Tracking page, then choose to track by phone number, or by IMEI with the phone brand and model. Tracking starts as soon as you submit the form.</p>
                 </div>
                 <div class="card p-6">
                     <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'map-pin', 'class' => 'h-6 w-6'])</span>
@@ -152,7 +152,7 @@
                                 Ready to start?
                             </span>
                             <h3 class="mt-5 text-2xl font-extrabold tracking-tight sm:text-3xl">Start tracking your phone today</h3>
-                            <p class="mt-3 text-sm leading-relaxed text-slate-300">No account needed. Fill the short form and complete the &#8358;5,000 payment to receive your tracking ID and open your tracking page.</p>
+                            <p class="mt-3 text-sm leading-relaxed text-slate-300">No account needed. Purchase your tracking ID, fill the short form and open your tracking page.</p>
                             <div class="mt-7 flex flex-col gap-3 sm:flex-row">
                                 <a href="{{ route('reports.create') }}" class="btn-primary">Start Tracking @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-4 w-4'])</a>
                                 <a href="{{ route('track') }}" class="btn-outline-light">Track with ID</a>

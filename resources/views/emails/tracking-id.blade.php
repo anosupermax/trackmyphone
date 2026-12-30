@@ -1,18 +1,14 @@
 <x-mail::message>
 # Payment confirmed
 
-Your payment was successful and tracking is now active.
+Your payment was successful and your tracking ID is ready.
 
-**Tracking ID:** {{ $report->tracking_id }}
+**Tracking ID:** {{ $purchase->tracking_id }}
 
-**Report reference:** {{ $report->report_code }}
+Enter this tracking ID on the Start Tracking page and fill in the phone details to begin. After that, enter it on the Track page at any time to follow the phone's location. Do not share it with anyone you do not trust.
 
-**Device:** {{ $report->device_summary }}
-
-Save this tracking ID and enter it on the Track page to follow the phone's location at any time. Do not share it with anyone you do not trust.
-
-<x-mail::button :url="route('track.show', $report->tracking_id)">
-View Tracking
+<x-mail::button :url="route('reports.create')">
+Complete the form
 </x-mail::button>
 
 Thanks,<br>

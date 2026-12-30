@@ -12,6 +12,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PhoneReportController;
+use App\Http\Controllers\TrackingPurchaseController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -30,15 +31,17 @@ Route::get('/track/{trackingId}/data', [PhoneReportController::class, 'trackingD
 Route::patch('/track/{trackingId}/complete', [PhoneReportController::class, 'complete'])->name('reports.complete');
 
 Route::get('/reports/create', [PhoneReportController::class, 'create'])->name('reports.create');
+Route::post('/reports/access', [PhoneReportController::class, 'access'])
+    ->middleware('throttle:reports')
+    ->name('reports.access');
 Route::post('/reports', [PhoneReportController::class, 'store'])
     ->middleware('throttle:reports')
     ->name('reports.store');
-Route::get('/reports/payment/{token}', [PhoneReportController::class, 'payment'])->name('reports.payment.show');
-Route::post('/reports/payment/{token}', [PhoneReportController::class, 'pay'])
+Route::post('/tracking-id/purchase', [TrackingPurchaseController::class, 'store'])
     ->middleware('throttle:reports')
-    ->name('reports.payment.pay');
-Route::get('/reports/payment/{token}/callback', [PhoneReportController::class, 'paymentCallback'])
-    ->name('reports.payment.callback');
+    ->name('tracking-purchases.store');
+Route::get('/tracking-id/purchase/{token}/callback', [TrackingPurchaseController::class, 'callback'])
+    ->name('tracking-purchases.callback');
 
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/login', [AdminAuthController::class, 'create'])->name('login');

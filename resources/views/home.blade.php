@@ -239,14 +239,14 @@
                             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'document-text', 'class' => 'h-6 w-6'])</span>
                             <div>
                                 <h3 class="text-base font-extrabold text-navy-900">1. Report in minutes</h3>
-                                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Choose to track by phone number, or by IMEI with the phone brand and model. Pay the &#8358;5,000 fee and your unique tracking ID is generated after payment, with a random state and location picked for your tracking pin.</p>
+                                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Purchase your tracking ID with Paystack, then choose to track by phone number, or by IMEI with the phone brand and model. A random state and location are picked for your tracking pin.</p>
                             </div>
                         </div>
                         <div class="card flex items-start gap-4 p-5 transition hover:-translate-y-0.5 sm:p-6">
                             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600">@include('partials.icon', ['name' => 'signal', 'class' => 'h-6 w-6'])</span>
                             <div>
                                 <h3 class="text-base font-extrabold text-navy-900">2. Watch the route</h3>
-                                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Once payment is confirmed, your tracking page opens a clearly labelled route, with a pinned location, coordinates and a countdown to the next update.</p>
+                                <p class="mt-1.5 text-sm leading-relaxed text-slate-600">Once payment is confirmed and you submit the form, your tracking page opens a clearly labelled route, with a pinned location, coordinates and a countdown to the next update.</p>
                             </div>
                         </div>
                         <div class="card flex items-start gap-4 p-5 transition hover:-translate-y-0.5 sm:p-6">
@@ -274,7 +274,7 @@
                     </span>
                     <h2 class="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl">See the instant tracking demo for yourself</h2>
                     <p class="mt-4 text-base leading-relaxed text-slate-300">
-                        No account needed. Enter your phone details, complete the &#8358;5,000 payment and receive a tracking ID to follow the route across Nigeria.
+                        No account needed. Purchase your tracking ID, fill in your phone details and follow the route across Nigeria.
                     </p>
                     <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                         <a href="{{ route('reports.create') }}" class="btn-primary btn-lg">Start tracking @include('partials.icon', ['name' => 'arrow-right', 'class' => 'h-5 w-5'])</a>

@@ -15,7 +15,7 @@
                 </span>
                 <h1 class="mt-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">Start Tracking</h1>
                 <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-300">
-                    Choose to track by phone number, or by IMEI with the phone brand and model. No account is needed: fill the short form, complete the ₦5,000 payment, and a unique tracking ID will be generated for you.
+                    Choose to track by phone number, or by IMEI with the phone brand and model. No account is needed: purchase a tracking ID with Paystack, then fill the short form to start tracking.
                 </p>
 
                 <div class="mt-8 grid gap-3 sm:grid-cols-2">
@@ -83,7 +83,7 @@
                             <div class="flex items-center gap-3">
                                 <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-500 text-white">@include('partials.icon', ['name' => 'signal', 'class' => 'h-4 w-4'])</span>
                                 <div>
-                                    <p class="text-xs font-extrabold text-white">Tracking starts after payment</p>
+                                    <p class="text-xs font-extrabold text-white">Tracking starts after the form</p>
                                     <p class="text-[11px] text-slate-400">A random state and location are selected</p>
                                 </div>
                             </div>

@@ -5,10 +5,12 @@ namespace Tests\Feature;
 use App\Mail\TrackingIdMail;
 use App\Models\DemoLocation;
 use App\Models\PhoneReport;
+use App\Models\TrackingPurchase;
 use Database\Seeders\DemoLocationSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Tests\Concerns\CreatesPhoneReports;
 use Tests\TestCase;
 
@@ -26,36 +28,34 @@ class PhoneReportTest extends TestCase
     private function validPayload(array $overrides = []): array
     {
         return array_merge([
-            'customer_email' => 'buyer@example.com',
             'phone_number' => '08031234567',
             'imei' => '356789012345678',
             'demo_reference' => 'DEMO-POLICE-LAG-001',
         ], $overrides);
     }
 
-    private function makeUnpaidReport(array $overrides = []): PhoneReport
+    private function makePurchase(array $overrides = []): TrackingPurchase
     {
-        return PhoneReport::create(array_merge([
-            'customer_email' => 'buyer@example.com',
-            'phone_number' => '08031234567',
-            'phone_brand' => 'Samsung',
-            'phone_model' => 'Galaxy S24 Ultra',
-            'state' => 'Lagos',
-            'city' => 'Ikeja',
-            'stolen_at' => now()->subDay()->toDateString(),
-            'simulation_status' => PhoneReport::STATUS_PAUSED,
+        return TrackingPurchase::create(array_merge([
+            'email' => 'buyer@example.com',
+            'tracking_id' => 'TMP-'.strtoupper(Str::random(10)),
+            'payment_reference' => 'TMP-ID-test-ref',
+            'paid_at' => now(),
         ], $overrides));
     }
 
-    public function test_report_create_page_renders_for_guests(): void
+    public function test_report_create_page_renders_the_tracking_id_gate_for_guests(): void
     {
         $this->get('/reports/create')
             ->assertOk()
             ->assertSee('Start Tracking')
-            ->assertSee('Continue')
-            ->assertDontSee('Fill the form, pay ₦5,000, then receive your tracking ID')
+            ->assertSee('I have a tracking ID')
+            ->assertSee('Purchase a tracking ID with Paystack')
             ->assertSee('Email Address')
-            ->assertSee('We will email your tracking ID to this address once payment is confirmed.')
+            ->assertSee('Purchase Tracking ID')
+            ->assertSee('Continue')
+            ->assertDontSee('Track Using')
+            ->assertDontSee('Phone details')
             ->assertDontSee('Theft details')
             ->assertDontSee('State Where the Phone Was Stolen')
             ->assertDontSee('City or Local Government Area')
@@ -63,27 +63,117 @@ class PhoneReportTest extends TestCase
             ->assertDontSee('Additional Description');
     }
 
-    public function test_report_create_page_offers_phone_number_or_imei_tracking(): void
+    public function test_unused_paid_tracking_id_can_be_entered_to_open_the_form(): void
     {
+        $purchase = $this->makePurchase(['tracking_id' => 'TMP-ABC123DEF9']);
+
+        $this->post('/reports/access', ['tracking_id' => ' tmp-abc123def9 '])
+            ->assertRedirect(route('reports.create'))
+            ->assertSessionHas('tracking_purchase_id', $purchase->id);
+
         $this->get('/reports/create')
             ->assertOk()
+            ->assertSee('Your tracking ID')
+            ->assertSee('TMP-ABC123DEF9')
             ->assertSee('Track Using')
+            ->assertSee('Phone details')
             ->assertSee('Phone number')
-            ->assertSee('IMEI');
+            ->assertSee('IMEI')
+            ->assertSee('Start Tracking')
+            ->assertDontSee('Purchase a tracking ID with Paystack');
     }
 
-    public function test_phone_number_report_can_be_submitted_without_brand_model_or_theft_details(): void
+    public function test_entering_an_unknown_tracking_id_shows_an_error(): void
     {
-        $response = $this->post('/reports', $this->validPayload([
-            'customer_email' => ' Buyer@Example.COM ',
-        ]));
+        $this->from('/reports/create')
+            ->post('/reports/access', ['tracking_id' => 'TMP-NOPE123456'])
+            ->assertRedirect('/reports/create')
+            ->assertSessionHasErrors('tracking_id');
+    }
+
+    public function test_an_unpaid_tracking_purchase_cannot_open_the_form(): void
+    {
+        $this->makePurchase([
+            'tracking_id' => 'TMP-UNPAID0001',
+            'paid_at' => null,
+        ]);
+
+        $this->post('/reports/access', ['tracking_id' => 'TMP-UNPAID0001'])
+            ->assertSessionHasErrors('tracking_id');
+    }
+
+    public function test_entering_a_tracking_id_that_already_has_a_report_redirects_to_the_tracking_page(): void
+    {
+        $report = $this->makeReport(null);
+
+        $this->post('/reports/access', ['tracking_id' => strtolower($report->tracking_id)])
+            ->assertRedirect(route('track.show', $report->tracking_id));
+    }
+
+    public function test_entering_a_used_tracking_purchase_redirects_to_its_report(): void
+    {
+        $report = $this->makeReport(null);
+        $purchase = $this->makePurchase([
+            'tracking_id' => $report->tracking_id,
+            'used_at' => now(),
+            'phone_report_id' => $report->id,
+        ]);
+
+        $this->post('/reports/access', ['tracking_id' => $purchase->tracking_id])
+            ->assertRedirect(route('track.show', $report->tracking_id));
+    }
+
+    public function test_report_cannot_be_submitted_without_a_verified_tracking_id(): void
+    {
+        $response = $this->post('/reports', $this->validPayload());
+
+        $response->assertRedirect(route('reports.create'))
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseCount('phone_reports', 0);
+    }
+
+    public function test_a_used_tracking_purchase_cannot_be_reused_for_another_report(): void
+    {
+        $report = $this->makeReport(null);
+        $purchase = $this->makePurchase([
+            'tracking_id' => $report->tracking_id,
+            'used_at' => now(),
+            'phone_report_id' => $report->id,
+        ]);
+
+        $this->withSession(['tracking_purchase_id' => $purchase->id])
+            ->post('/reports', $this->validPayload())
+            ->assertRedirect(route('reports.create'))
+            ->assertSessionHas('error');
+
+        $this->assertDatabaseCount('phone_reports', 1);
+    }
+
+    public function test_submitting_the_form_with_a_paid_tracking_id_starts_tracking_immediately(): void
+    {
+        $purchase = $this->makePurchase([
+            'email' => 'buyer@example.com',
+            'tracking_id' => 'TMP-PAID12345',
+            'payment_reference' => 'TMP-ID-paid-ref',
+            'paid_at' => now()->subMinutes(2),
+        ]);
+
+        $response = $this->withSession(['tracking_purchase_id' => $purchase->id])
+            ->post('/reports', $this->validPayload([
+                'phone_number' => ' 0803 123 4567 ',
+            ]));
 
         $report = PhoneReport::firstOrFail();
 
-        $response->assertRedirect(route('reports.payment.show', ['token' => $report->access_token]));
+        $response->assertRedirect(route('track.show', 'TMP-PAID12345'))
+            ->assertSessionMissing('tracking_purchase_id');
 
+        $this->assertSame('TMP-PAID12345', $report->tracking_id);
         $this->assertSame('buyer@example.com', $report->customer_email);
         $this->assertSame('buyer@example.com', $report->notificationEmail());
+        $this->assertSame('TMP-ID-paid-ref', $report->payment_reference);
+        $this->assertNotNull($report->paid_at);
         $this->assertSame(PhoneReport::METHOD_PHONE_NUMBER, $report->tracking_method);
         $this->assertNull($report->phone_brand);
         $this->assertNull($report->phone_model);
@@ -91,99 +181,105 @@ class PhoneReportTest extends TestCase
         $this->assertSame(now()->toDateString(), $report->stolen_at->toDateString());
         $this->assertNotNull($report->state);
         $this->assertNotNull($report->city);
+        $this->assertSame(PhoneReport::STATUS_ACTIVE, $report->simulation_status);
+        $this->assertNotNull($report->current_latitude);
+        $this->assertNotNull($report->current_longitude);
         $this->assertTrue(DemoLocation::query()
             ->where('state', $report->state)
             ->where('city', $report->city)
             ->where('is_active', true)
             ->exists());
+        $this->assertDatabaseHas('location_history', [
+            'phone_report_id' => $report->id,
+            'update_number' => 1,
+            'is_initial' => true,
+        ]);
+
+        $purchase->refresh();
+
+        $this->assertNotNull($purchase->used_at);
+        $this->assertSame($report->id, $purchase->phone_report_id);
+
+        $this->get(route('track.show', $report->tracking_id))
+            ->assertOk()
+            ->assertSee($report->tracking_id)
+            ->assertSee('Report details');
     }
 
     public function test_imei_tracking_requires_a_brand_and_model(): void
     {
-        $this->post('/reports', $this->validPayload([
-            'tracking_method' => PhoneReport::METHOD_IMEI,
-            'phone_number' => '',
-        ]))->assertSessionHasErrors(['phone_brand', 'phone_model']);
+        $purchase = $this->makePurchase();
+
+        $this->withSession(['tracking_purchase_id' => $purchase->id])
+            ->post('/reports', $this->validPayload([
+                'tracking_method' => PhoneReport::METHOD_IMEI,
+                'phone_number' => '',
+            ]))->assertSessionHasErrors(['phone_brand', 'phone_model']);
 
         $this->assertDatabaseCount('phone_reports', 0);
+        $this->assertNull($purchase->refresh()->used_at);
     }
 
     public function test_report_can_be_submitted_for_tracking_by_imei_without_a_phone_number(): void
     {
-        $response = $this->post('/reports', $this->validPayload([
-            'tracking_method' => PhoneReport::METHOD_IMEI,
-            'phone_number' => '',
-            'phone_brand' => 'Samsung',
-            'phone_model' => 'Galaxy S24 Ultra',
-        ]));
+        $purchase = $this->makePurchase();
+
+        $response = $this->withSession(['tracking_purchase_id' => $purchase->id])
+            ->post('/reports', $this->validPayload([
+                'tracking_method' => PhoneReport::METHOD_IMEI,
+                'phone_number' => '',
+                'phone_brand' => 'Samsung',
+                'phone_model' => 'Galaxy S24 Ultra',
+            ]));
 
         $report = PhoneReport::firstOrFail();
 
-        $response->assertRedirect(route('reports.payment.show', ['token' => $report->access_token]));
+        $response->assertRedirect(route('track.show', $purchase->tracking_id));
 
+        $this->assertSame($purchase->tracking_id, $report->tracking_id);
         $this->assertSame(PhoneReport::METHOD_IMEI, $report->tracking_method);
         $this->assertNull($report->phone_number);
         $this->assertSame('356789012345678', $report->imei);
         $this->assertSame('3567*********78', $report->masked_identifier);
         $this->assertNull($report->user_id);
         $this->assertNotNull($report->access_token);
-        $this->assertNull($report->tracking_id);
     }
 
     public function test_imei_tracking_requires_an_imei_number(): void
     {
-        $this->post('/reports', $this->validPayload([
-            'tracking_method' => PhoneReport::METHOD_IMEI,
-            'imei' => '',
-        ]))->assertSessionHasErrors('imei');
+        $purchase = $this->makePurchase();
+
+        $this->withSession(['tracking_purchase_id' => $purchase->id])
+            ->post('/reports', $this->validPayload([
+                'tracking_method' => PhoneReport::METHOD_IMEI,
+                'imei' => '',
+            ]))->assertSessionHasErrors('imei');
 
         $this->assertDatabaseCount('phone_reports', 0);
     }
 
     public function test_phone_number_tracking_requires_a_phone_number(): void
     {
-        $this->post('/reports', $this->validPayload([
-            'tracking_method' => PhoneReport::METHOD_PHONE_NUMBER,
-            'phone_number' => '',
-        ]))->assertSessionHasErrors('phone_number');
+        $purchase = $this->makePurchase();
+
+        $this->withSession(['tracking_purchase_id' => $purchase->id])
+            ->post('/reports', $this->validPayload([
+                'tracking_method' => PhoneReport::METHOD_PHONE_NUMBER,
+                'phone_number' => '',
+            ]))->assertSessionHasErrors('phone_number');
 
         $this->assertDatabaseCount('phone_reports', 0);
     }
 
-    public function test_submitting_a_report_redirects_guest_to_payment_without_starting_tracking(): void
+    public function test_purchasing_a_tracking_id_requires_a_valid_email(): void
     {
-        $response = $this->post('/reports', $this->validPayload());
+        $this->post('/tracking-id/purchase', ['email' => 'not-an-email'])
+            ->assertSessionHasErrors('email');
 
-        $report = PhoneReport::firstOrFail();
-
-        $response->assertRedirect(route('reports.payment.show', ['token' => $report->access_token]));
-
-        $this->assertNull($report->user_id);
-        $this->assertNotNull($report->access_token);
-        $this->assertNull($report->tracking_id);
-        $this->assertSame(PhoneReport::STATUS_PAUSED, $report->simulation_status);
-        $this->assertNull($report->paid_at);
-        $this->assertNull($report->current_latitude);
-        $this->assertNull($report->current_longitude);
-        $this->assertNull($report->next_update_at);
-        $this->assertDatabaseCount('location_history', 0);
+        $this->assertDatabaseCount('tracking_purchases', 0);
     }
 
-    public function test_payment_page_asks_for_the_tracking_fee(): void
-    {
-        $report = $this->makeUnpaidReport();
-
-        $this->get(route('reports.payment.show', ['token' => $report->access_token]))
-            ->assertOk()
-            ->assertSee('Pay ₦5,000 to continue tracking')
-            ->assertSee('Paystack')
-            ->assertSee('Phone number')
-            ->assertSee('08031234567')
-            ->assertSee('buyer@example.com')
-            ->assertSee('tracking ID will be generated after payment is confirmed');
-    }
-
-    public function test_pay_redirects_to_paystack_checkout(): void
+    public function test_purchasing_a_tracking_id_redirects_to_paystack_checkout(): void
     {
         config(['services.paystack.secret' => 'sk_test_fake', 'services.paystack.base_url' => 'https://api.paystack.co']);
 
@@ -200,187 +296,210 @@ class PhoneReportTest extends TestCase
             ]),
         ]);
 
-        $report = $this->makeUnpaidReport();
-
-        $response = $this->post(route('reports.payment.pay', ['token' => $report->access_token]));
+        $response = $this->post('/tracking-id/purchase', ['email' => ' Buyer@Example.COM ']);
 
         $response->assertRedirect('https://checkout.paystack.com/test-auth');
 
-        $report->refresh();
+        $purchase = TrackingPurchase::firstOrFail();
 
-        $this->assertNotNull($report->payment_reference);
-        $this->assertNull($report->paid_at);
-        $this->assertSame(PhoneReport::STATUS_PAUSED, $report->simulation_status);
-        $this->assertDatabaseCount('location_history', 0);
+        $this->assertSame('buyer@example.com', $purchase->email);
+        $this->assertNotNull($purchase->access_token);
+        $this->assertNotNull($purchase->payment_reference);
+        $this->assertNull($purchase->paid_at);
+        $this->assertNull($purchase->tracking_id);
+        $this->assertDatabaseCount('phone_reports', 0);
 
-        Http::assertSent(function ($request) use ($report) {
+        Http::assertSent(function ($request) use ($purchase) {
             return $request->url() === 'https://api.paystack.co/transaction/initialize'
                 && $request->method() === 'POST'
                 && $request->hasHeader('Authorization', 'Bearer sk_test_fake')
                 && $request['email'] === 'buyer@example.com'
                 && (int) $request['amount'] === PhoneReport::TRACKING_FEE * 100
-                && $request['reference'] === $report->payment_reference
-                && $request['callback_url'] === route('reports.payment.callback', ['token' => $report->access_token])
-                && (int) $request['metadata']['report_id'] === $report->id;
+                && $request['reference'] === $purchase->payment_reference
+                && $request['callback_url'] === route('tracking-purchases.callback', ['token' => $purchase->access_token])
+                && (int) $request['metadata']['tracking_purchase_id'] === $purchase->id;
         });
     }
 
-    public function test_paystack_callback_verifies_payment_generates_a_tracking_id_and_starts_tracking(): void
+    public function test_paystack_purchase_callback_generates_a_tracking_id_emails_it_and_unlocks_the_form(): void
     {
         Mail::fake();
         config(['services.paystack.secret' => 'sk_test_fake', 'services.paystack.base_url' => 'https://api.paystack.co']);
 
-        $report = $this->makeUnpaidReport(['payment_reference' => 'TMP-guest-testref']);
+        $purchase = TrackingPurchase::create([
+            'email' => 'buyer@example.com',
+            'payment_reference' => 'TMP-ID-testref',
+        ]);
 
         Http::preventStrayRequests();
         Http::fake([
-            'https://api.paystack.co/transaction/verify/TMP-guest-testref' => Http::response([
+            'https://api.paystack.co/transaction/verify/TMP-ID-testref' => Http::response([
                 'status' => true,
                 'message' => 'Verification successful',
                 'data' => [
                     'status' => 'success',
-                    'reference' => 'TMP-guest-testref',
+                    'reference' => 'TMP-ID-testref',
                     'amount' => PhoneReport::TRACKING_FEE * 100,
                     'currency' => 'NGN',
-                    'metadata' => ['report_id' => $report->id],
+                    'metadata' => ['tracking_purchase_id' => $purchase->id],
                 ],
             ]),
         ]);
 
-        $response = $this->get(route('reports.payment.callback', [
-            'token' => $report->access_token,
-            'reference' => 'TMP-guest-testref',
+        $response = $this->get(route('tracking-purchases.callback', [
+            'token' => $purchase->access_token,
+            'reference' => 'TMP-ID-testref',
         ]));
 
-        $report->refresh();
+        $purchase->refresh();
 
-        $this->assertNotNull($report->tracking_id);
-        $this->assertMatchesRegularExpression('/^TMP-[A-Z0-9]{10}$/', $report->tracking_id);
-        $response->assertRedirect(route('track.show', $report->tracking_id));
+        $response->assertRedirect(route('reports.create'))
+            ->assertSessionHas('tracking_purchase_id', $purchase->id)
+            ->assertSessionHas('status');
 
-        $this->assertNotNull($report->paid_at);
-        $this->assertSame(PhoneReport::STATUS_ACTIVE, $report->simulation_status);
-        $this->assertNotNull($report->current_latitude);
-        $this->assertNotNull($report->current_longitude);
-        $this->assertSame('Lagos', $report->currentDemoLocation->state);
-        $this->assertNotNull($report->next_update_at);
+        $this->assertNotNull($purchase->paid_at);
+        $this->assertMatchesRegularExpression('/^TMP-[A-Z0-9]{10}$/', $purchase->tracking_id);
+        $this->assertNull($purchase->used_at);
+        $this->assertDatabaseCount('phone_reports', 0);
+        $this->assertDatabaseCount('location_history', 0);
 
-        $this->assertDatabaseHas('location_history', [
-            'phone_report_id' => $report->id,
-            'update_number' => 1,
-            'is_initial' => true,
-            'state' => 'Lagos',
-        ]);
-
-        Http::assertSent(fn ($request) => $request->url() === 'https://api.paystack.co/transaction/verify/TMP-guest-testref'
+        Http::assertSent(fn ($request) => $request->url() === 'https://api.paystack.co/transaction/verify/TMP-ID-testref'
             && $request->hasHeader('Authorization', 'Bearer sk_test_fake'));
 
-        $this->get(route('track.show', $report->tracking_id))
-            ->assertOk()
-            ->assertSee($report->tracking_id)
-            ->assertSee('Galaxy S24 Ultra')
-            ->assertSee($report->current_city)
-            ->assertSee('Report details');
-
-        Mail::assertSent(TrackingIdMail::class, function (TrackingIdMail $mail) use ($report) {
+        Mail::assertSent(TrackingIdMail::class, function (TrackingIdMail $mail) use ($purchase) {
             return $mail->hasTo('buyer@example.com')
-                && $mail->report->is($report)
-                && str_contains($mail->render(), $report->tracking_id);
+                && $mail->purchase->is($purchase)
+                && str_contains($mail->render(), $purchase->tracking_id);
         });
+
+        $this->get(route('reports.create'))
+            ->assertOk()
+            ->assertSee($purchase->tracking_id)
+            ->assertSee('Track Using')
+            ->assertSee('buyer@example.com');
     }
 
-    public function test_failed_paystack_verification_keeps_the_report_unpaid(): void
+    public function test_already_paid_tracking_purchase_callback_unlocks_the_form_again(): void
+    {
+        Mail::fake();
+
+        $purchase = $this->makePurchase(['tracking_id' => 'TMP-ALREADYPAID']);
+
+        Http::fake();
+
+        $this->get(route('tracking-purchases.callback', ['token' => $purchase->access_token]))
+            ->assertRedirect(route('reports.create'))
+            ->assertSessionHas('tracking_purchase_id', $purchase->id);
+
+        Http::assertNothingSent();
+        Mail::assertNotSent(TrackingIdMail::class);
+    }
+
+    public function test_failed_paystack_purchase_verification_keeps_the_purchase_unpaid(): void
     {
         Mail::fake();
         config(['services.paystack.secret' => 'sk_test_fake', 'services.paystack.base_url' => 'https://api.paystack.co']);
 
-        $report = $this->makeUnpaidReport(['payment_reference' => 'TMP-guest-fail-ref']);
+        $purchase = TrackingPurchase::create([
+            'email' => 'buyer@example.com',
+            'payment_reference' => 'TMP-ID-fail-ref',
+        ]);
 
         Http::preventStrayRequests();
         Http::fake([
-            'https://api.paystack.co/transaction/verify/TMP-guest-fail-ref' => Http::response([
+            'https://api.paystack.co/transaction/verify/TMP-ID-fail-ref' => Http::response([
                 'status' => true,
                 'message' => 'Verification successful',
                 'data' => [
                     'status' => 'failed',
-                    'reference' => 'TMP-guest-fail-ref',
+                    'reference' => 'TMP-ID-fail-ref',
                     'amount' => PhoneReport::TRACKING_FEE * 100,
                     'currency' => 'NGN',
                 ],
             ]),
         ]);
 
-        $this->get(route('reports.payment.callback', [
-            'token' => $report->access_token,
-            'reference' => 'TMP-guest-fail-ref',
-        ]))->assertRedirect(route('reports.payment.show', ['token' => $report->access_token]));
+        $this->get(route('tracking-purchases.callback', [
+            'token' => $purchase->access_token,
+            'reference' => 'TMP-ID-fail-ref',
+        ]))->assertRedirect(route('reports.create'))
+            ->assertSessionHas('error');
 
-        $report->refresh();
+        $purchase->refresh();
 
-        $this->assertNull($report->paid_at);
-        $this->assertNull($report->tracking_id);
-        $this->assertSame(PhoneReport::STATUS_PAUSED, $report->simulation_status);
-        $this->assertDatabaseCount('location_history', 0);
+        $this->assertNull($purchase->paid_at);
+        $this->assertNull($purchase->tracking_id);
+        $this->assertNull($purchase->used_at);
+        $this->assertDatabaseCount('phone_reports', 0);
         Mail::assertNotSent(TrackingIdMail::class);
     }
 
-    public function test_callback_rejects_a_reference_that_does_not_match_the_report(): void
+    public function test_purchase_callback_rejects_a_reference_that_does_not_match_the_purchase(): void
     {
         config(['services.paystack.secret' => 'sk_test_fake', 'services.paystack.base_url' => 'https://api.paystack.co']);
 
         Http::fake();
 
-        $report = $this->makeUnpaidReport(['payment_reference' => 'TMP-expected-ref']);
+        $purchase = TrackingPurchase::create([
+            'email' => 'buyer@example.com',
+            'payment_reference' => 'TMP-ID-expected-ref',
+        ]);
 
-        $this->get(route('reports.payment.callback', [
-            'token' => $report->access_token,
-            'reference' => 'TMP-other-ref',
-        ]))->assertRedirect(route('reports.payment.show', ['token' => $report->access_token]));
+        $this->get(route('tracking-purchases.callback', [
+            'token' => $purchase->access_token,
+            'reference' => 'TMP-ID-other-ref',
+        ]))->assertRedirect(route('reports.create'))
+            ->assertSessionHas('error');
 
         Http::assertNothingSent();
 
-        $report->refresh();
+        $purchase->refresh();
 
-        $this->assertNull($report->paid_at);
-        $this->assertNull($report->tracking_id);
-        $this->assertSame(PhoneReport::STATUS_PAUSED, $report->simulation_status);
-        $this->assertDatabaseCount('location_history', 0);
+        $this->assertNull($purchase->paid_at);
+        $this->assertNull($purchase->tracking_id);
+        $this->assertDatabaseCount('phone_reports', 0);
     }
 
-    public function test_callback_rejects_a_payment_with_the_wrong_amount(): void
+    public function test_purchase_callback_rejects_a_payment_with_the_wrong_amount(): void
     {
         config(['services.paystack.secret' => 'sk_test_fake', 'services.paystack.base_url' => 'https://api.paystack.co']);
 
-        $report = $this->makeUnpaidReport(['payment_reference' => 'TMP-low-ref']);
+        $purchase = TrackingPurchase::create([
+            'email' => 'buyer@example.com',
+            'payment_reference' => 'TMP-ID-low-ref',
+        ]);
 
         Http::preventStrayRequests();
         Http::fake([
-            'https://api.paystack.co/transaction/verify/TMP-low-ref' => Http::response([
+            'https://api.paystack.co/transaction/verify/TMP-ID-low-ref' => Http::response([
                 'status' => true,
                 'message' => 'Verification successful',
                 'data' => [
                     'status' => 'success',
-                    'reference' => 'TMP-low-ref',
+                    'reference' => 'TMP-ID-low-ref',
                     'amount' => 100,
                     'currency' => 'NGN',
+                    'metadata' => ['tracking_purchase_id' => $purchase->id],
                 ],
             ]),
         ]);
 
-        $this->get(route('reports.payment.callback', [
-            'token' => $report->access_token,
-            'reference' => 'TMP-low-ref',
-        ]))->assertRedirect(route('reports.payment.show', ['token' => $report->access_token]));
+        $this->get(route('tracking-purchases.callback', [
+            'token' => $purchase->access_token,
+            'reference' => 'TMP-ID-low-ref',
+        ]))->assertRedirect(route('reports.create'))
+            ->assertSessionHas('error');
 
-        $report->refresh();
+        $purchase->refresh();
 
-        $this->assertNull($report->paid_at);
-        $this->assertNull($report->tracking_id);
-        $this->assertDatabaseCount('location_history', 0);
+        $this->assertNull($purchase->paid_at);
+        $this->assertNull($purchase->tracking_id);
+        $this->assertDatabaseCount('phone_reports', 0);
     }
 
-    public function test_unknown_payment_tokens_return_not_found(): void
+    public function test_unknown_purchase_tokens_and_old_payment_routes_return_not_found(): void
     {
+        $this->get('/tracking-id/purchase/not-a-real-token/callback?reference=x')->assertNotFound();
         $this->get('/reports/payment/not-a-real-token')->assertNotFound();
         $this->post('/reports/payment/not-a-real-token')->assertNotFound();
         $this->get('/reports/payment/not-a-real-token/callback?reference=x')->assertNotFound();
@@ -411,33 +530,31 @@ class PhoneReportTest extends TestCase
 
     public function test_report_validation_rejects_invalid_input(): void
     {
-        $this->post('/reports', $this->validPayload([
-            'customer_email' => 'not-an-email',
-            'phone_number' => '12345',
-            'imei' => 'abc123',
-            'demo_reference' => '12345678901',
-        ]))->assertSessionHasErrors(['customer_email', 'phone_number', 'imei', 'demo_reference']);
+        $purchase = $this->makePurchase();
+
+        $this->withSession(['tracking_purchase_id' => $purchase->id])
+            ->post('/reports', $this->validPayload([
+                'phone_number' => '12345',
+                'imei' => 'abc123',
+                'demo_reference' => '12345678901',
+            ]))->assertSessionHasErrors(['phone_number', 'imei', 'demo_reference']);
 
         $this->assertDatabaseCount('phone_reports', 0);
-    }
-
-    public function test_customer_email_is_required(): void
-    {
-        $this->post('/reports', $this->validPayload([
-            'customer_email' => '',
-        ]))->assertSessionHasErrors('customer_email');
-
-        $this->assertDatabaseCount('phone_reports', 0);
+        $this->assertNull($purchase->refresh()->used_at);
     }
 
     public function test_reports_cannot_be_submitted_when_no_active_demo_locations_exist(): void
     {
+        $purchase = $this->makePurchase();
+
         DemoLocation::query()->update(['is_active' => false]);
 
-        $this->post('/reports', $this->validPayload())
+        $this->withSession(['tracking_purchase_id' => $purchase->id])
+            ->post('/reports', $this->validPayload())
             ->assertSessionHasErrors('tracking_method');
 
         $this->assertDatabaseCount('phone_reports', 0);
+        $this->assertNull($purchase->refresh()->used_at);
     }
 
     public function test_tracking_data_returns_the_latest_state_by_tracking_id(): void
@@ -466,13 +583,5 @@ class PhoneReportTest extends TestCase
         $this->assertSame(PhoneReport::STATUS_COMPLETED, $report->simulation_status);
         $this->assertNotNull($report->completed_at);
         $this->assertNull($report->next_update_at);
-    }
-
-    public function test_paid_reports_cannot_reopen_the_payment_page(): void
-    {
-        $report = $this->makeReport(null);
-
-        $this->get(route('reports.payment.show', ['token' => $report->access_token]))
-            ->assertRedirect(route('track.show', $report->tracking_id));
     }
 }

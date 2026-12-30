@@ -2,7 +2,7 @@
 
 namespace App\Mail;
 
-use App\Models\PhoneReport;
+use App\Models\TrackingPurchase;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -14,13 +14,13 @@ class TrackingIdMail extends Mailable
     use Queueable, SerializesModels;
 
     public function __construct(
-        public readonly PhoneReport $report,
+        public readonly TrackingPurchase $purchase,
     ) {}
 
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Your '.config('app.name').' tracking ID: '.$this->report->tracking_id,
+            subject: 'Your '.config('app.name').' tracking ID: '.$this->purchase->tracking_id,
         );
     }
 

@@ -3,39 +3,89 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StorePhoneReportRequest;
-use App\Mail\TrackingIdMail;
 use App\Models\DemoLocation;
 use App\Models\PhoneReport;
-use App\Services\AdminNotifier;
+use App\Models\TrackingPurchase;
 use App\Services\DemoTrackingService;
-use App\Services\PaystackService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use RuntimeException;
-use Throwable;
 
 class PhoneReportController extends Controller
 {
     public function __construct(
         private readonly DemoTrackingService $tracking,
-        private readonly AdminNotifier $notifier,
     ) {}
 
-    public function create(): View
+    public function create(Request $request): View
     {
         return view('reports.create', [
             'brands' => config('tracking.phone_brands'),
+            'purchase' => $this->sessionPurchase($request),
+        ]);
+    }
+
+    public function access(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'tracking_id' => ['required', 'string', 'max:32'],
+        ], [
+            'tracking_id.required' => 'Enter your tracking ID, or purchase one if you do not have it yet.',
+        ]);
+
+        $trackingId = strtoupper(trim($data['tracking_id']));
+
+        $purchase = TrackingPurchase::query()
+            ->where('tracking_id', $trackingId)
+            ->whereNotNull('paid_at')
+            ->first();
+
+        if ($purchase !== null) {
+            if ($purchase->isUsed()) {
+                $report = $purchase->phoneReport;
+
+                if ($report !== null) {
+                    return redirect()->route('track.show', $report->tracking_id)
+                        ->with('status', 'This tracking ID already has a report.');
+                }
+
+                throw ValidationException::withMessages([
+                    'tracking_id' => 'This tracking ID has already been used for a report.',
+                ]);
+            }
+
+            $request->session()->put('tracking_purchase_id', $purchase->id);
+
+            return redirect()->route('reports.create')
+                ->with('status', 'Tracking ID confirmed. Complete the form to start tracking.');
+        }
+
+        $report = PhoneReport::query()->where('tracking_id', $trackingId)->first();
+
+        if ($report !== null) {
+            return redirect()->route('track.show', $report->tracking_id)
+                ->with('status', 'This tracking ID already has a report.');
+        }
+
+        throw ValidationException::withMessages([
+            'tracking_id' => 'No purchased tracking ID was found for that ID. Check the ID and try again, or purchase a tracking ID.',
         ]);
     }
 
     public function store(StorePhoneReportRequest $request): RedirectResponse
     {
+        $purchase = $this->sessionPurchase($request);
+
+        if ($purchase === null) {
+            return redirect()->route('reports.create')
+                ->withInput()
+                ->with('error', 'Enter your tracking ID or purchase one before submitting the form.');
+        }
+
         $data = $request->validated();
 
         $location = DemoLocation::query()
@@ -49,143 +99,48 @@ class PhoneReportController extends Controller
             ]);
         }
 
-        $report = PhoneReport::create([
-            'user_id' => $request->user()?->id,
-            'customer_email' => $data['customer_email'],
-            'tracking_method' => $data['tracking_method'],
-            'phone_number' => $data['phone_number'] ?? null,
-            'phone_brand' => $data['phone_brand'] ?? null,
-            'phone_model' => $data['phone_model'] ?? null,
-            'imei' => $data['imei'] ?? null,
-            'demo_reference' => $data['demo_reference'] ?? null,
-            'state' => $location->state,
-            'city' => $location->city,
-            'stolen_at' => now()->toDateString(),
-            'description' => null,
-            'simulation_status' => PhoneReport::STATUS_PAUSED,
-        ]);
-
-        return redirect()->route('reports.payment.show', ['token' => $report->access_token])
-            ->with('status', 'Your details have been saved. Pay ₦5,000 to continue tracking.');
-    }
-
-    public function payment(string $token): View|RedirectResponse
-    {
-        $report = $this->findByAccessToken($token);
-
-        if ($report->isPaid()) {
-            return $this->redirectToTracking($report);
-        }
-
-        return view('reports.payment', [
-            'report' => $report,
-            'fee' => PhoneReport::TRACKING_FEE,
-        ]);
-    }
-
-    public function pay(Request $request, string $token, PaystackService $paystack): RedirectResponse
-    {
-        $report = $this->findByAccessToken($token);
-
-        if ($report->isPaid()) {
-            return $this->redirectToTracking($report)
-                ->with('status', 'Payment has already been confirmed.');
-        }
-
-        $reference = 'TMP-'.$report->id.'-'.Str::lower(Str::random(16));
-
         try {
-            $authorizationUrl = $paystack->initialize(
-                $report,
-                $reference,
-                route('reports.payment.callback', ['token' => $report->access_token]),
-            );
-        } catch (RuntimeException $exception) {
-            report($exception);
-
-            $this->notifier->paymentFailed($report, 'Could not start payment: '.$exception->getMessage(), $reference);
-
-            return redirect()->route('reports.payment.show', ['token' => $report->access_token])
-                ->with('error', 'Unable to start the payment right now. Please try again.');
-        }
-
-        $report->forceFill(['payment_reference' => $reference])->save();
-
-        return redirect()->away($authorizationUrl);
-    }
-
-    public function paymentCallback(Request $request, string $token, PaystackService $paystack): RedirectResponse
-    {
-        $report = $this->findByAccessToken($token);
-
-        if ($report->isPaid()) {
-            return $this->redirectToTracking($report)
-                ->with('status', 'Payment has already been confirmed.');
-        }
-
-        $reference = $request->query('reference', $request->query('trxref'));
-
-        if (! is_string($reference) || $reference === '' || $report->payment_reference === null || ! hash_equals($report->payment_reference, $reference)) {
-            $this->notifier->paymentFailed($report, 'Payment reference is missing or does not match this report.', is_string($reference) ? $reference : null);
-
-            return redirect()->route('reports.payment.show', ['token' => $report->access_token])
-                ->with('error', 'Payment reference is missing or does not match this report.');
-        }
-
-        try {
-            $paystack->verify($reference, $report);
-        } catch (RuntimeException $exception) {
-            report($exception);
-
-            $this->notifier->paymentFailed($report, 'Payment verification failed: '.$exception->getMessage(), $reference);
-
-            return redirect()->route('reports.payment.show', ['token' => $report->access_token])
-                ->with('error', 'Payment could not be confirmed. Please try again.');
-        }
-
-        try {
-            DB::transaction(function () use ($report) {
-                $report->forceFill([
-                    'paid_at' => now(),
+            $report = DB::transaction(function () use ($request, $data, $location, $purchase) {
+                $report = PhoneReport::create([
+                    'user_id' => $request->user()?->id,
+                    'tracking_id' => $purchase->tracking_id,
+                    'customer_email' => $purchase->email,
+                    'payment_reference' => $purchase->payment_reference,
+                    'paid_at' => $purchase->paid_at,
+                    'tracking_method' => $data['tracking_method'],
+                    'phone_number' => $data['phone_number'] ?? null,
+                    'phone_brand' => $data['phone_brand'] ?? null,
+                    'phone_model' => $data['phone_model'] ?? null,
+                    'imei' => $data['imei'] ?? null,
+                    'demo_reference' => $data['demo_reference'] ?? null,
+                    'state' => $location->state,
+                    'city' => $location->city,
+                    'stolen_at' => now()->toDateString(),
+                    'description' => null,
                     'simulation_status' => PhoneReport::STATUS_ACTIVE,
-                    'tracking_id' => $report->tracking_id ?: PhoneReport::generateTrackingId(),
-                ])->save();
+                ]);
 
                 $this->tracking->start($report);
+
+                $purchase->forceFill([
+                    'used_at' => now(),
+                    'phone_report_id' => $report->id,
+                ])->save();
+
+                return $report;
             });
         } catch (RuntimeException $exception) {
             report($exception);
 
-            $this->notifier->paymentFailed($report, 'Payment was received but tracking could not start: '.$exception->getMessage(), $reference);
-
-            return redirect()->route('reports.payment.show', ['token' => $report->access_token])
-                ->with('error', 'Payment was received, but tracking could not start right now. Please try again.');
+            throw ValidationException::withMessages([
+                'tracking_method' => 'Tracking could not be started right now. Please try again.',
+            ]);
         }
 
-        $report->refresh();
-
-        $this->notifier->paymentSuccessful($report, $reference);
-
-        $recipient = $report->notificationEmail();
-        $emailed = false;
-
-        if ($recipient !== null) {
-            try {
-                Mail::to($recipient)->send(new TrackingIdMail($report));
-                $emailed = true;
-            } catch (Throwable $exception) {
-                report($exception);
-            }
-        }
-
-        $status = 'Payment confirmed. Your tracking ID is '.$report->tracking_id.'.';
-
-        $status .= $emailed
-            ? ' We sent it to '.$recipient.'.'
-            : ' Save it to check your phone location anytime.';
+        $request->session()->forget('tracking_purchase_id');
 
         return redirect()->route('track.show', $report->tracking_id)
-            ->with('status', $status);
+            ->with('status', 'Your tracking ID is '.$report->tracking_id.'. Tracking has started.');
     }
 
     public function show(string $trackingId): View
@@ -238,11 +193,23 @@ class PhoneReportController extends Controller
             ->with('status', 'Report marked as recovered. Tracking has been completed.');
     }
 
-    private function findByAccessToken(string $token): PhoneReport
+    private function sessionPurchase(Request $request): ?TrackingPurchase
     {
-        return PhoneReport::query()
-            ->where('access_token', $token)
-            ->firstOrFail();
+        $purchaseId = $request->session()->get('tracking_purchase_id');
+
+        if ($purchaseId === null) {
+            return null;
+        }
+
+        $purchase = TrackingPurchase::find($purchaseId);
+
+        if ($purchase === null || ! $purchase->isAvailable()) {
+            $request->session()->forget('tracking_purchase_id');
+
+            return null;
+        }
+
+        return $purchase;
     }
 
     private function findByTrackingId(string $trackingId): PhoneReport
@@ -250,14 +217,5 @@ class PhoneReportController extends Controller
         return PhoneReport::query()
             ->where('tracking_id', strtoupper(trim($trackingId)))
             ->firstOrFail();
-    }
-
-    private function redirectToTracking(PhoneReport $report): RedirectResponse
-    {
-        if ($report->tracking_id === null) {
-            $report->forceFill(['tracking_id' => PhoneReport::generateTrackingId()])->save();
-        }
-
-        return redirect()->route('track.show', $report->tracking_id);
     }
 }

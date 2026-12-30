@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Mail\AdminNotificationMail;
 use App\Models\PhoneReport;
+use App\Models\TrackingPurchase;
 use App\Models\User;
 use Illuminate\Support\Facades\Mail;
 use Throwable;
@@ -27,62 +28,38 @@ class AdminNotifier
         );
     }
 
-    public function paymentSuccessful(PhoneReport $report, string $reference): void
+    public function paymentSuccessful(TrackingPurchase $purchase, string $reference): void
     {
-        $report->loadMissing('user');
-
         $this->send(
-            subject: 'Payment successful — '.$this->amount().' from '.$this->customerName($report),
+            subject: 'Payment successful — '.$this->amount().' from '.$purchase->email,
             heading: 'Payment successful',
-            intro: 'A customer has completed payment and their tracking session is now active.',
-            details: $this->reportDetails($report, $reference, [
+            intro: 'A customer has purchased a tracking ID.',
+            details: [
+                ['label' => 'Customer email', 'value' => $purchase->email],
+                ['label' => 'Tracking ID', 'value' => $purchase->tracking_id ?? 'Pending'],
                 ['label' => 'Amount', 'value' => $this->amount()],
-                ['label' => 'Paid at', 'value' => $report->paid_at?->format('j M Y, g:i A T') ?? $this->timestamp()],
-            ]),
-            replyToEmail: $report->notificationEmail(),
-            replyToName: $report->user?->full_name,
+                ['label' => 'Paid at', 'value' => $purchase->paid_at?->format('j M Y, g:i A T') ?? $this->timestamp()],
+                ['label' => 'Payment reference', 'value' => $reference ?: 'Not available'],
+            ],
+            replyToEmail: $purchase->email,
         );
     }
 
-    public function paymentFailed(PhoneReport $report, string $reason, ?string $reference = null): void
+    public function paymentFailed(TrackingPurchase $purchase, string $reason, ?string $reference = null): void
     {
-        $report->loadMissing('user');
-
         $this->send(
-            subject: 'Payment failed — '.$this->customerName($report),
+            subject: 'Payment failed — '.$purchase->email,
             heading: 'Payment failed',
             intro: 'A customer payment attempt did not go through.',
-            details: $this->reportDetails($report, $reference ?? $report->payment_reference, [
+            details: [
+                ['label' => 'Customer email', 'value' => $purchase->email],
                 ['label' => 'Expected amount', 'value' => $this->amount()],
                 ['label' => 'Reason', 'value' => $reason],
+                ['label' => 'Payment reference', 'value' => $reference ?: ($purchase->payment_reference ?: 'Not available')],
                 ['label' => 'Failed at', 'value' => $this->timestamp()],
-            ]),
-            replyToEmail: $report->notificationEmail(),
-            replyToName: $report->user?->full_name,
+            ],
+            replyToEmail: $purchase->email,
         );
-    }
-
-    /**
-     * @param  array<int, array{label: string, value: string}>  $extra
-     * @return array<int, array{label: string, value: string}>
-     */
-    private function reportDetails(PhoneReport $report, ?string $reference, array $extra): array
-    {
-        $user = $report->user;
-
-        return array_merge([
-            ['label' => 'Customer', 'value' => $this->customerName($report)],
-            ['label' => 'Customer email', 'value' => $report->notificationEmail() ?? 'Guest checkout (no account)'],
-            ['label' => 'Customer phone', 'value' => (string) ($user?->phone ?: 'Not provided')],
-            ['label' => 'Report', 'value' => $report->report_code.' — '.$report->device_summary],
-            ['label' => 'Location', 'value' => $report->city.', '.$report->state],
-            ['label' => 'Payment reference', 'value' => $reference ?: 'Not available'],
-        ], $extra);
-    }
-
-    private function customerName(PhoneReport $report): string
-    {
-        return $report->user?->full_name ?: 'Guest customer';
     }
 
     private function amount(): string
